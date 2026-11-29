@@ -804,29 +804,50 @@ button.raster__pfeil:focus-visible {
   object-fit: contain;
 }
 
+#heat-overlay-inhalt {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
 #heat-overlay-inhalt .heat-poster {
   grid-column: 6 / span 3;
   width: 100%;
   height: 360px;
-  margin-left: auto;
+  margin-top: 180px;
+  margin-right: 0;
 }
 
 #heat-overlay-inhalt .heat-lightbox {
-  grid-column: 5 / 9;
+  grid-column: 5 / span 4;
   height: 360px;
   margin-top: 16px;
 }
 
 #heat-overlay-inhalt .heat-sugar {
-  grid-column: 1 / 5;
+  grid-column: 1 / span 4;
+  height: 360px;
+  margin-top: 180px;
+}
+
+#heat-overlay-inhalt .heat-truck {
+  grid-column: 1 / span 4;
   height: 360px;
   margin-top: 16px;
 }
 
-#heat-overlay-inhalt .heat-truck {
-  grid-column: 5 / 9;
-  height: 360px;
+#heat-overlay-inhalt .heat-poster {
+  margin-left: auto;
+}
+
+#heat-overlay-inhalt > .overlay-bild-zoom:has(img[src="data/Heat - Sip of Flavour/Farben.png"]) {
+  grid-column: 1 / -1;
+  width: 100%;
   margin-top: 16px;
+}
+
+#heat-overlay-inhalt > .overlay-bild-zoom:has(img[src="data/Heat - Sip of Flavour/Farben.png"]) img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 #heat-overlay-inhalt .heat-poster img,
@@ -869,6 +890,20 @@ button.raster__pfeil:focus-visible {
   align-items: start;
 }
 
+#masterabschluss-overlay-inhalt > .masterabschluss-titel {
+  min-height: 420px;
+}
+
+#masterabschluss-overlay-inhalt > .projektlauftext {
+  position: relative;
+  top: auto;
+  left: auto;
+  grid-column: 1 / -1;
+  width: 700px;
+  max-width: 100%;
+  transform: none;
+}
+
 #masterabschluss-overlay-inhalt > .overlay-bild-zoom.nebeneinander {
   grid-column: span 4;
   height: auto;
@@ -897,7 +932,7 @@ button.raster__pfeil:focus-visible {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 16px;
-  margin-top: 180px;
+  margin-top: 0;
   align-items: start;
 }
 

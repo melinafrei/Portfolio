@@ -863,6 +863,10 @@ button.raster__pfeil:focus-visible {
   align-items: start;
 }
 
+#masterabschluss-overlay-inhalt > .masterabschluss-titel {
+  min-height: 420px;
+}
+
 #masterabschluss-overlay-inhalt > .overlay-bild-zoom.nebeneinander {
   grid-column: span 4;
   height: auto;
@@ -878,7 +882,7 @@ button.raster__pfeil:focus-visible {
   object-fit: contain;
 }
 
-#masterabschluss-overlay_inhalt > .masterabschluss-media .masterabschluss-animation video {
+#masterabschluss-overlay-inhalt > .masterabschluss-media .masterabschluss-animation video {
   display: block;
   width: 100%;
   height: auto;
@@ -1029,23 +1033,38 @@ button.raster__pfeil:focus-visible {
 }
 
 #heat-overlay-inhalt .heat-sugar {
-  grid-column: 1 / 5;
+  grid-column: 1 / span 4;
   margin-top: 180px;
 }
 
 #heat-overlay-inhalt .heat-poster {
-  grid-column: 5 / 9;
+  grid-column: 6 / span 3;
+  width: 100%;
+  height: 360px;
   margin-top: 180px;
+  margin-left: auto;
 }
 
 #heat-overlay-inhalt .heat-truck {
-  grid-column: 1 / 5;
+  grid-column: 1 / span 4;
   margin-top: 16px;
 }
 
 #heat-overlay-inhalt .heat-lightbox {
-  grid-column: 5 / 9;
+  grid-column: 5 / span 4;
   margin-top: 16px;
+}
+
+#heat-overlay-inhalt > .overlay-bild-zoom:has(img[src="data/Heat - Sip of Flavour/Farben.png"]) {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: 16px;
+}
+
+#heat-overlay-inhalt > .overlay-bild-zoom:has(img[src="data/Heat - Sip of Flavour/Farben.png"]) img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 #paris-overlay-inhalt .projekt-text span {
@@ -1078,18 +1097,47 @@ button.raster__pfeil:focus-visible {
 }
 
 #masterabschluss-overlay-inhalt > .projektlauftext {
-  top: 1200px;
-  left: 25px !important;
+  position: relative;
+  top: auto;
+  left: auto !important;
   right: auto;
-  width: calc(50% - 41px);
-  max-width: none;
+  grid-column: 1 / -1;
+  width: 700px;
+  max-width: 100%;
   transform: none;
 }
 
 #masterabschluss-overlay-inhalt > .masterabschluss-media {
-  position: absolute;
-  top: 1200px;
-  right: 25px;
-  width: calc(50% - 41px);
+  position: relative;
+  top: auto;
+  right: auto;
+  grid-column: 1 / -1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0 0;
+}
+
+#masterabschluss-overlay-inhalt > .masterabschluss-media > .overlay-bild-zoom {
+  grid-column: span 4;
+  width: 100%;
+  aspect-ratio: 0.57;
   margin: 0;
+  align-self: stretch;
+}
+
+#masterabschluss-overlay-inhalt .masterabschluss-mockup img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+}
+
+#masterabschluss-overlay-inhalt .masterabschluss-animation video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
