@@ -478,6 +478,46 @@ button.raster__pfeil:focus-visible {
   object-fit: cover;
 }
 
+#zeitlose-prozess-flaechen .prozess-flaeche,
+#einzigartigkeit-prozess-flaechen .prozess-flaeche,
+#semantische-prozess-flaechen .prozess-flaeche,
+#london-prozess-flaechen .prozess-flaeche,
+#impro-prozess-flaechen .prozess-flaeche,
+#heat-prozess-flaechen .prozess-flaeche,
+#paris-prozess-flaechen .prozess-flaeche,
+#masterabschluss-prozess-flaechen .prozess-flaeche,
+#stunden-prozess-flaechen .prozess-flaeche {
+  display: flex;
+  height: 320px;
+  justify-content: center;
+  background: transparent;
+}
+
+#zeitlose-prozess-flaechen .prozess-flaeche img,
+#einzigartigkeit-prozess-flaechen .prozess-flaeche img,
+#semantische-prozess-flaechen .prozess-flaeche img,
+#london-prozess-flaechen .prozess-flaeche img,
+#impro-prozess-flaechen .prozess-flaeche img,
+#heat-prozess-flaechen .prozess-flaeche img,
+#paris-prozess-flaechen .prozess-flaeche img,
+#masterabschluss-prozess-flaechen .prozess-flaeche img,
+#stunden-prozess-flaechen .prozess-flaeche img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  margin: auto;
+}
+
+#masterabschluss-prozess-flaechen .prozess-flaeche video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  margin: auto;
+}
+
 .overlay-grid .prozess-flaeche--rechts {
   background: pink;
 }
@@ -890,7 +930,8 @@ button.raster__pfeil:focus-visible {
   object-fit: contain;
 }
 
-#stunden-overlay-inhalt > .overlay-bild-zoom img[src="data/Layout 2/Layout_2-11.jpg"] {
+#stunden-overlay-inhalt > .overlay-bild-zoom img[src="data/Layout 2/Layout_2-11.jpg"],
+#stunden-overlay-inhalt > .overlay-bild-zoom img[src="data/Layout 2/Layout_2-6.jpg"] {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -901,27 +942,8 @@ button.raster__pfeil:focus-visible {
 }
 
 #stunden-overlay-inhalt > .overlay-bild-zoom:has(img[src="data/Layout 2/Layout_2-6.jpg"]) {
-  grid-column: 5 / span 4;
+  grid-column: 4 / 9;
   width: 100%;
-}
-
-#stunden-overlay-inhalt > .overlay-bild-zoom:has(img[src="data/Layout 2/Layout_2-6.jpg"]) img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-
-#stunden-overlay-inhalt > .stunden-vier-spalten {
-  grid-column: span 4;
-  width: 100%;
-}
-
-#stunden-overlay-inhalt > .stunden-vier-spalten img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
 }
 
 .semantische-link,
@@ -952,24 +974,20 @@ button.raster__pfeil:focus-visible {
 }
 
 .ueber-overlay__inhalt {
-  display: flex;
+  display: grid;
   height: 100%;
-  flex-direction: column;
-  justify-content: flex-end;
+  align-content: start;
   padding: 24px 8px 8px;
 }
 
-.ueber-overlay__inhalt h2 {
-  margin: 0 0 16px;
-  color: #fff;
-  font-family: "Montserrat", Arial, sans-serif;
-  font-size: clamp(48px, 8vw, 96px);
-  font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: 0.01em;
+.ueber-overlay__inhalt .projekt-text {
+  min-height: 0;
+  justify-content: flex-start;
+  padding: 0 12px;
 }
 
-.ueber-overlay__inhalt p {
+.ueber-overlay__inhalt .ueber-beschreibung {
+  grid-column: 1 / -1;
   max-width: 620px;
   margin: 0;
   color: #fff;

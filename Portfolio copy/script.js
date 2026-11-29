@@ -197,7 +197,6 @@ function oeffneSchwebenOverlay() {
   schwebenOverlay.scrollTop = 0;
   schwebenLetzterScrollstand = 0;
   schwebenOverlay.querySelector(".projekt-text").classList.remove("sichtbar");
-  schwebenOverlay.querySelector(".prozess-titel").classList.remove("sichtbar");
   schwebenOverlay.showModal();
   requestAnimationFrame(() => {
     aktualisiereSchwebenTitelAnimation();
@@ -238,8 +237,6 @@ schwebenOverlayArrow.addEventListener("click", () => {
   schwebenOverlay.querySelector(".projekt-text").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
-const schwebenTopButton = schwebenOverlay.querySelector(".prozess-nach-oben");
-schwebenTopButton.addEventListener("click", () => schwebenOverlay.scrollTo({ top: 0, behavior: "smooth" }));
 
 function oeffneLondonOverlay() {
   projektOverlay.scrollTop = 0;
@@ -395,11 +392,12 @@ function initialisiereProzessFlaechen(raster) {
   });
 
   const dialog = raster.closest("dialog");
+  const wechselIntervall = ["zeitlose-prozess-flaechen", "einzigartigkeit-prozess-flaechen", "semantische-prozess-flaechen", "london-prozess-flaechen", "impro-prozess-flaechen", "heat-prozess-flaechen", "paris-prozess-flaechen", "masterabschluss-prozess-flaechen", "stunden-prozess-flaechen"].includes(raster.id) ? 2000 : 7000;
   window.setInterval(() => {
     if (!dialog || !dialog.open || document.hidden || animationLaeuft) return;
     const mittlereFlaeche = flaechen.find((flaeche) => flaeche.dataset.position === "mitte");
     if (mittlereFlaeche) verschiebe(mittlereFlaeche, null, true);
-  }, 7000);
+  }, wechselIntervall);
 }
 
 document.querySelectorAll(".prozess-flaechen").forEach(initialisiereProzessFlaechen);
@@ -421,7 +419,8 @@ document.querySelectorAll(".prozess-flaechen").forEach(initialisiereProzessFlaec
     reihe.className = "motion-dreierreihe";
     if (index === 0) reihe.classList.add("projektlauftext-nachfolge");
 
-    overlayGrid.insertBefore(reihe, prozessTitel);
+    if (prozessTitel) overlayGrid.insertBefore(reihe, prozessTitel);
+    else overlayGrid.append(reihe);
     reihe.append(videoContainer[index], videoContainer[index + 1], videoContainer[index + 2]);
   }
 })();
