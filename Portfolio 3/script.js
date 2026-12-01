@@ -1222,7 +1222,9 @@ ueberMichButton?.addEventListener("click", () => {
   portraitLinks?.style.setProperty("grid-column", "4 / span 5", "important");
   portraitLinks?.style.setProperty("grid-row", "3", "important");
   portraitLinks?.style.setProperty("width", "100%", "important");
-  portraitRechts?.style.setProperty("grid-column", "1 / span 3", "important");
+  portraitRechts?.style.setProperty("grid-column", "1 / span 4", "important");
   portraitRechts?.style.setProperty("grid-row", "3", "important");
   portraitRechts?.style.setProperty("width", "100%", "important");
+  portraitRechts?.style.setProperty("margin", "0", "important");
+  portraitRechts?.style.setProperty("align-self", "end", "important");
 });

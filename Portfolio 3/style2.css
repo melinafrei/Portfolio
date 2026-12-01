@@ -673,7 +673,7 @@ button.raster__pfeil:focus-visible {
 .ueber-overlay__inhalt {
   position: relative;
   grid-template-columns: repeat(8, minmax(0, 1fr));
-  grid-template-rows: 500px 180px 420px 60px 360px;
+  grid-template-rows: 500px 120px 120px 120px 360px;
   column-gap: 16px;
   row-gap: 0;
   height: auto;
@@ -712,13 +712,13 @@ button.raster__pfeil:focus-visible {
   grid-column: 1 / span 4;
   grid-row: 3;
   margin: 0;
-  transform: translateY(-72px);
+  transform: translateY(-28px);
 }
 .ueber-programme {
   grid-column: 1 / span 4;
   grid-row: 4;
-  margin: 180px 0 0;
-  transform: translateY(-72px);
+  margin: 8px 0 0;
+  transform: translateY(-28px);
 }
 .ueber-sprache,
 .ueber-programme {
@@ -768,7 +768,7 @@ button.raster__pfeil:focus-visible {
   align-self: end !important;
   width: 100% !important;
   height: 420px !important;
-  margin: 0 0 12px 0 !important;
+  margin: 0 !important;
   transform: none !important;
 }
 
