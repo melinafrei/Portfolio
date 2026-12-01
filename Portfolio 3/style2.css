@@ -493,15 +493,11 @@ button.raster__pfeil:focus-visible {
   background: transparent;
 }
 
-#zeitlose-prozess-flaechen .prozess-flaeche img,
-#einzigartigkeit-prozess-flaechen .prozess-flaeche img,
-#semantische-prozess-flaechen .prozess-flaeche img,
-#london-prozess-flaechen .prozess-flaeche img,
 #impro-prozess-flaechen .prozess-flaeche img,
-#heat-prozess-flaechen .prozess-flaeche img,
 #paris-prozess-flaechen .prozess-flaeche img,
 #masterabschluss-prozess-flaechen .prozess-flaeche img,
-#stunden-prozess-flaeche .prozess-flaeche img {
+#stunden-prozess-flaechen .prozess-flaeche img,
+#heat-prozess-flaechen .prozess-flaeche img {
   width: auto;
   height: auto;
   max-width: 100%;
@@ -510,24 +506,285 @@ button.raster__pfeil:focus-visible {
   margin: auto;
 }
 
-#einzigartigkeit-prozess-flaechen,
-#zeitlose-prozess-flaechen,
-#semantische-prozess-flaechen,
-#london-prozess-flaechen,
-#impro-prozess-flaechen,
-#paris-prozess-flaechen,
-#masterabschluss-prozess-flaechen,
-#stunden-prozess-flaechen,
-#heat-prozess-flaechen {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  overflow-x: clip;
-  overflow-y: visible;
+.overlay-grid .prozess-flaeche--rechts { background: pink; }
+.overlay-grid .prozess-flaeche--links { background: purple; }
+.overlay-grid .prozess-flaeche[data-position="links"] { transform: translateX(calc(-100% - 16px)); }
+.overlay-grid .prozess-flaeche[data-position="mitte"] { transform: translateX(0); }
+.overlay-grid .prozess-flaeche[data-position="rechts"] { transform: translateX(calc(100% + 16px)); }
+.overlay-grid .prozess-flaeche[data-position="ausgang-links"] { transform: translateX(calc(-200% - 32px)); }
+.overlay-grid .prozess-flaeche[data-position="ausgang-rechts"] { transform: translateX(calc(200% + 32px)); }
+.overlay-grid .prozess-flaeche.ohne-transition { transition: none; }
+
+.prozess-pfeil {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  z-index: 2;
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgb(101 0 24 / 72%);
+  --arrow-color: #fff;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+.prozess-pfeil::before {
+  position: absolute;
+  top: 20.5px;
+  left: 10px;
+  width: 22px;
+  height: 7px;
+  background: var(--arrow-color);
+  content: "";
+}
+.prozess-pfeil::after {
+  position: absolute;
+  top: 12px;
+  right: 8px;
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-left: 15px solid var(--arrow-color);
+  content: "";
+}
+.prozess-pfeil--links {
+  right: auto;
+  left: 16px;
+  transform: translateY(-50%) scaleX(-1);
 }
 
-#einzigartigkeit-prozess-flaechen .prozess-flaeche,
-#zeitlose-prozess-flaechen .prozess-flaeche,
-#semantische-prozess-flaechen .prozess-flaeche,
-#london-prozess-flaechen .prozess-flaeche,
-#impro-prozess-flaeche
+.prozess-nach-oben {
+  position: absolute;
+  top: calc(100% + 80px);
+  left: 50%;
+  z-index: 3;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(101 0 24 / 72%);
+  cursor: pointer;
+  transform: translateX(-50%);
+}
+
+.overlay-grid .prozess-titel {
+  grid-column: 1 / -1;
+  margin: 100px 0 8px;
+  color: #fff;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: clamp(3rem, 11vw, 9rem);
+  font-weight: 900;
+  line-height: 0.95;
+  opacity: 0;
+  transform: translateX(100%);
+  transition: transform 2000ms ease, opacity 2000ms ease;
+}
+.overlay-grid .prozess-titel.sichtbar {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.overlay-grid .projekt-text {
+  grid-column: 1 / -1;
+  display: flex;
+  min-height: 500px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  margin: 0;
+  padding: 32px 12px;
+  color: #fff;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: clamp(3rem, 11vw, 9rem);
+  font-weight: 900;
+  line-height: 0.95;
+  text-align: center;
+}
+.overlay-grid .projekt-text span {
+  display: block;
+  width: 100%;
+  opacity: 0;
+  transition: transform 2000ms ease, opacity 2000ms ease;
+}
+.overlay-grid .projekt-text span:first-child {
+  text-align: left;
+  transform: translateX(-100%);
+}
+.overlay-grid .projekt-text span:last-child {
+  text-align: right;
+  transform: translateX(100%);
+}
+.overlay-grid .projekt-text.sichtbar span {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.projekt-overlay__schliessen {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  z-index: 1;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(101 0 24 / 72%);
+  color: white;
+  font-size: 40px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.semantische-link,
+.masterabschluss-link { display: none !important; }
+
+.ueber-overlay {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(32 3 3 / 96%);
+}
+.ueber-overlay[hidden] { display: none; }
+.ueber-overlay__fenster {
+  position: relative;
+  width: min(90vw, 1100px);
+  height: min(88vh, 800px);
+  min-height: 0;
+  padding: 24px;
+  background: #111;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.ueber-overlay__fenster::-webkit-scrollbar { display: none; }
+.ueber-overlay__fenster > .projekt-overlay__schliessen {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+}
+
+.ueber-overlay__inhalt {
+  position: relative;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: 500px 180px 420px 60px 360px;
+  column-gap: 16px;
+  row-gap: 0;
+  height: auto;
+  min-height: calc(100% + 32px);
+  overflow: visible;
+  padding: 0;
+}
+
+.ueber-overlay__inhalt .projekt-text {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  min-height: 500px;
+  justify-content: center;
+  align-items: stretch;
+  padding: 32px 12px;
+  color: #fff;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: clamp(3rem, 11vw, 9rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+}
+.ueber-overlay__inhalt .ueber-beschreibung {
+  grid-column: 1 / span 6;
+  grid-row: 2;
+  width: 700px;
+  max-width: 100%;
+  margin: 0;
+  color: #fff;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  transform: translateY(-60px);
+}
+.ueber-sprache {
+  grid-column: 1 / span 4;
+  grid-row: 3;
+  margin: 0;
+  transform: translateY(-60px);
+}
+.ueber-programme {
+  grid-column: 1 / span 4;
+  grid-row: 4;
+  margin: 44px 0 0;
+  transform: translateY(-60px);
+}
+.ueber-sprache,
+.ueber-programme {
+  color: #fff;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.ueber-sprache h2,
+.ueber-programme h2 {
+  margin: 0 0 4px;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.ueber-sprache p,
+.ueber-programme p {
+  margin: 0 0 0 20px;
+}
+
+.ueber-overlay__inhalt .ueber-portrait {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  right: auto;
+  width: 100%;
+  max-width: none;
+  height: 420px;
+  min-height: 0;
+  grid-row: 3;
+  grid-column: span 4;
+  margin: 0;
+  overflow: hidden;
+  transform: translateY(-60px);
+}
+.ueber-overlay__inhalt .ueber-portrait--links {
+  grid-column: 5 / span 4 !important;
+  grid-row: 3 !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+.ueber-overlay__inhalt .ueber-portrait--rechts {
+  grid-column: 1 / span 4 !important;
+  grid-row: 3 !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.startseite-titel.ueber-overlay-titel { color: #fff; }
+
+@media (max-width: 700px), (max-height: 600px) {
+  .ueber-overlay__inhalt { grid-template-rows: 300px 190px 1fr; }
+  .ueber-overlay__inhalt .projekt-text { min-height: 300px; }
+  .ueber-overlay__inhalt .ueber-beschreibung,
+  .ueber-sprache,
+  .ueber-programme,
+  .ueber-sprache h2,
+  .ueber-programme h2 { font-size: 10px; }
+  .ueber-overlay__inhalt .ueber-portrait { height: 280px; }
+}
+
+.ueber-overlay__inhalt .ueber-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+}
