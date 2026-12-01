@@ -1196,4 +1196,20 @@ document.querySelectorAll(".projekt-overlay").forEach((overlay) => {
   aktualisiereProzessTitel();
 });
 
+const ueberMichButton = document.querySelector("#ueber-mich-button");
+const ueberMichOverlay = document.querySelector("#ueber-mich-overlay");
+const ueberMichSchliessen = document.querySelector("#ueber-mich-schliessen");
+const ueberMichTitel = document.querySelector("#ueber-mich-titel");
 
+ueberMichButton?.addEventListener("click", () => {
+  ueberMichOverlay.hidden = false;
+  ueberMichTitel.classList.remove("sichtbar");
+  requestAnimationFrame(() => requestAnimationFrame(() => ueberMichTitel.classList.add("sichtbar")));
+  document.querySelector("#startseite-projekte")?.classList.add("ueber-overlay-titel");
+});
+
+ueberMichSchliessen?.addEventListener("click", () => {
+  ueberMichOverlay.hidden = true;
+  ueberMichTitel.classList.remove("sichtbar");
+  document.querySelector("#startseite-projekte")?.classList.remove("ueber-overlay-titel");
+});
