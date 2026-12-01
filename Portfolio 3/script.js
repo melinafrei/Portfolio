@@ -1213,3 +1213,16 @@ ueberMichSchliessen?.addEventListener("click", () => {
   ueberMichTitel.classList.remove("sichtbar");
   document.querySelector("#startseite-projekte")?.classList.remove("ueber-overlay-titel");
 });
+
+ueberMichOverlay?.addEventListener("transitionend", () => {});
+
+ueberMichButton?.addEventListener("click", () => {
+  const portraitLinks = ueberMichOverlay.querySelector(".ueber-portrait--links");
+  const portraitRechts = ueberMichOverlay.querySelector(".ueber-portrait--rechts");
+  portraitLinks?.style.setProperty("grid-column", "4 / span 5", "important");
+  portraitLinks?.style.setProperty("grid-row", "3", "important");
+  portraitLinks?.style.setProperty("width", "100%", "important");
+  portraitRechts?.style.setProperty("grid-column", "1 / span 3", "important");
+  portraitRechts?.style.setProperty("grid-row", "3", "important");
+  portraitRechts?.style.setProperty("width", "100%", "important");
+});
