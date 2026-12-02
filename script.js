@@ -1203,20 +1203,19 @@ const ueberMichTitel = document.querySelector("#ueber-mich-titel");
 
 ueberMichButton?.addEventListener("click", () => {
   ueberMichOverlay.hidden = false;
-  ueberMichTitel.classList.remove("sichtbar");
-  requestAnimationFrame(() => requestAnimationFrame(() => ueberMichTitel.classList.add("sichtbar")));
+  ueberMichTitel?.classList.remove("sichtbar");
+  requestAnimationFrame(() => requestAnimationFrame(() => ueberMichTitel?.classList.add("sichtbar")));
   document.querySelector("#startseite-projekte")?.classList.add("ueber-overlay-titel");
 });
 
 ueberMichSchliessen?.addEventListener("click", () => {
   ueberMichOverlay.hidden = true;
-  ueberMichTitel.classList.remove("sichtbar");
+  ueberMichTitel?.classList.remove("sichtbar");
   document.querySelector("#startseite-projekte")?.classList.remove("ueber-overlay-titel");
 });
 
-ueberMichButton?.addEventListener("click", () => {
-  const portraitLinks = ueberMichOverlay.querySelector(".ueber-portrait--links");
-  const portraitRechts = ueberMichOverlay.querySelector(".ueber-portrait--rechts");
-  portraitLinks?.removeAttribute("style");
-  portraitRechts?.removeAttribute("style");
+const ueberMichPfeil = document.querySelector(".ueber-startbild .overlay-pfeil-unten");
+const ueberMichFenster = document.querySelector(".ueber-overlay__fenster");
+ueberMichPfeil?.addEventListener("click", () => {
+  ueberMichFenster?.scrollTo({ top: 500, behavior: "smooth" });
 });
