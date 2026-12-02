@@ -532,7 +532,7 @@ button.raster__pfeil:focus-visible {
 #semantische-prozess-flaechen .prozess-flaeche,
 #london-prozess-flaechen .prozess-flaeche,
 #impro-prozess-flaechen .prozess-flaeche,
-#paris-prozess-flaechen .prozess-flaeche,
+#paris-prozess-flaeche .prozess-flaeche,
 #masterabschluss-prozess-flaechen .prozess-flaeche,
 #stunden-prozess-flaechen .prozess-flaeche,
 #heat-prozess-flaeche .prozess-flaeche {
@@ -879,7 +879,7 @@ button.raster__pfeil:focus-visible {
 .ueber-overlay__fenster {
   position: relative;
   width: min(90vw, 1100px);
-  height: min(88vh, 800px);
+  height: min(88vh, 900px);
   min-height: 0;
   padding: 24px;
   background: #111;
@@ -892,7 +892,7 @@ button.raster__pfeil:focus-visible {
 .ueber-overlay__inhalt {
   position: relative;
   grid-template-columns: repeat(8, minmax(0, 1fr));
-  grid-template-rows: 500px 120px 120px 120px 360px;
+  grid-template-rows: 500px 120px 120px 120px 424px;
   column-gap: 16px;
   row-gap: 0;
   height: auto;
@@ -938,7 +938,7 @@ button.raster__pfeil:focus-visible {
   position: absolute;
   bottom: 0;
   width: 50%;
-  height: 420px;
+  height: 685px;
   margin: 0;
   transform: none;
   overflow: hidden;
@@ -947,18 +947,29 @@ button.raster__pfeil:focus-visible {
   left: 0;
   grid-column: auto;
   grid-row: auto;
+   bottom: 0;
+  height: 500px !important;
 }
 .ueber-overlay__inhalt .ueber-portrait--rechts {
   right: 0;
-  grid-column: auto;
-  grid-row: auto;
+  left: auto;
+  margin-right: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+.ueber-overlay__inhalt .ueber-portrait--rechts img {
+  transition: transform 500ms ease;
+  transform: none;
+}
+.ueber-overlay__inhalt .ueber-portrait--rechts:hover img {
+  transform: scale(1.08);
 }
 .ueber-overlay__inhalt .ueber-portrait img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center bottom;
+  object-fit: center;
+  object-position: 50% 80%;
 }
 .startseite-titel.ueber-overlay-titel { color: #fff; }
 @media (max-width: 700px), (max-height: 600px) {
@@ -976,7 +987,7 @@ button.raster__pfeil:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center bottom;
 }
 
 #masterabschluss-overlay-inhalt > .projektlauftext {
@@ -1178,9 +1189,31 @@ button.raster__pfeil:focus-visible {
   transition: transform 600ms ease;
 }
 
-.ueber-overlay__inhalt .ueber-portrait--links img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
+.ueber-overlay__inhalt .ueber-portrait {
+  height: 685px;
+}
+
+.ueber-overlay__inhalt .ueber-portrait--links,
+.ueber-overlay__inhalt .ueber-portrait--rechts {
+  bottom: 0 !important;
+  height: 685px !important;
+}
+
+.ueber-email {
+  position: absolute;
+  bottom: -32px;
+  left: 0;
+  z-index: 4;
+  width: 50%;
+  color: #fff;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+.ueber-email:hover,
+.ueber-email:focus-visible {
+  color: #650018;
 }
