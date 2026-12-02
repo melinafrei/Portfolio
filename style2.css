@@ -64,12 +64,18 @@ body::-webkit-scrollbar {
   line-height: 1;
 }
 
-.startseite-ueber {
+.startseite-actions {
   position: fixed;
   z-index: 2;
   top: 32px;
   right: 16px;
   transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.startseite-ueber {
   margin: 0;
   color: #fff;
   font-family: "Montserrat", Arial, sans-serif;
@@ -93,6 +99,28 @@ body::-webkit-scrollbar {
 
 .startseite-titel:hover,
 .startseite-ueber:hover {
+  color: #650018;
+}
+
+.startseite-sprache {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.startseite-sprache a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.startseite-sprache a[aria-current="page"],
+.startseite-sprache a:hover,
+.startseite-sprache a:focus-visible {
   color: #650018;
 }
 

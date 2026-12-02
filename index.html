@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
 	   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="stylesheet" href="./style2.css?v=20261202melina-title-2s" />
+    <link rel="stylesheet" href="./style2.css?v=20261202language-toggle" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&display=swap" rel="stylesheet">
@@ -29,7 +29,14 @@
     </main>
     <h1 class="startseite-titel" id="startseite-projekte">Projekte</h1>
     <p class="startseite-name">Melina Frei</p>
-    <button class="startseite-ueber" id="ueber-mich-button" type="button">Über mich</button>
+    <div class="startseite-actions">
+        <button class="startseite-ueber" id="ueber-mich-button" type="button">Über mich</button>
+        <nav class="startseite-sprache" aria-label="Sprache auswählen">
+            <a href="./index.html" lang="de" aria-current="page">DE</a>
+            <span aria-hidden="true">/</span>
+            <a href="./index_englisch.html" lang="en">EN</a>
+        </nav>
+    </div>
     <div class="start-scrollbar" role="scrollbar" aria-label="Startseite horizontal scrollen" aria-controls="startseiten-raster" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
         <span class="start-scrollbar__thumb"></span>
     </div>
