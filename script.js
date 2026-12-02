@@ -209,6 +209,9 @@ const schwebenOverlay = document.querySelector("#schweben-overlay");
 const schwebenOverlayScrollbar = schwebenOverlay.querySelector(".overlay-scrollbar");
 const schwebenOverlayThumb = schwebenOverlay.querySelector(".overlay-scrollbar__thumb");
 const schwebenClose = schwebenOverlay.querySelector(".projekt-overlay__schliessen");
+schwebenOverlay.querySelector(".schweben-pfeil-nach-oben").addEventListener("click", () => {
+  schwebenOverlay.scrollTo({ top: 0, behavior: "smooth" });
+});
 
 schwebenSpalte.addEventListener("click", (event) => {
   if (event.target.closest(".raster__pfeil")) return;
@@ -1205,12 +1208,6 @@ ueberMichButton?.addEventListener("click", () => {
   ueberMichOverlay.hidden = false;
   ueberMichTitel?.classList.remove("sichtbar");
   ueberMichFenster?.scrollTo({ top: 0, behavior: "auto" });
-  requestAnimationFrame(() => {
-    ueberMichTitel?.getBoundingClientRect();
-    requestAnimationFrame(() => {
-      ueberMichTitel?.classList.add("sichtbar");
-    });
-  });
   document.querySelector("#startseite-projekte")?.classList.add("ueber-overlay-titel");
 });
 
@@ -1228,11 +1225,10 @@ const ueberMichPfeil = document.querySelector(".ueber-startbild .overlay-pfeil-u
 const ueberMichPfeilNachOben = document.querySelector(".ueber-pfeil-nach-oben");
 const ueberMichFenster = document.querySelector(".ueber-overlay__fenster");
 ueberMichFenster?.addEventListener("scroll", () => {
-  if (!ueberMichFenster.scrollTop || !ueberMichTitel) return;
-  const titelPosition = ueberMichTitel.getBoundingClientRect();
-  if (titelPosition.top < ueberMichFenster.getBoundingClientRect().bottom && titelPosition.bottom > ueberMichFenster.getBoundingClientRect().top) {
-    ueberMichTitel.classList.add("sichtbar");
-  }
+  if (!ueberMichTitel) return;
+  const fensterPosition = ueberMichFenster.getBoundingClientRect();
+  const ausloesepunkt = fensterPosition.top + fensterPosition.height * 0.8;
+  if (ueberMichTitel.getBoundingClientRect().top <= ausloesepunkt) ueberMichTitel.classList.add("sichtbar");
 });
 ueberMichPfeil?.addEventListener("click", () => {
   ueberMichFenster?.scrollTo({ top: 500, behavior: "smooth" });

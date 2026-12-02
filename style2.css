@@ -123,7 +123,7 @@ body::-webkit-scrollbar {
 
 .projektlauftext {
   position: absolute;
-  top: 1140px;
+  top: 1150px;
   left: 25px;
   max-width: 700px;
   margin: 0;
@@ -310,7 +310,7 @@ button.raster__pfeil:focus-visible {
   top: 0;
   right: 0;
   width: 16px;
-  height: 100vh;
+  height: calc(100vh + 10px);
   touch-action: none;
   cursor: pointer;
 }
@@ -506,9 +506,10 @@ button.raster__pfeil:focus-visible {
 /* Exakter Prozessbereich aus Portfolio 3 */
 #zeitlose-prozess-flaechen .prozess-flaeche,
 #einzigartigkeit-prozess-flaeche,
+#impro-prozess-flaechen .prozess-flaeche,
+#heat-prozess-flaechen .prozess-flaeche,
 #semantische-prozess-flaeche,
 #london-prozess-flaeche,
-#impro-prozess-flaeche,
 #heat-prozess-flaeche,
 #paris-prozess-flaeche,
 #masterabschluss-prozess-flaeche,
@@ -521,9 +522,10 @@ button.raster__pfeil:focus-visible {
 
 #zeitlose-prozess-flaechen .prozess-flaeche img,
 #einzigartigkeit-prozess-flaechen .prozess-flaeche img,
+#impro-prozess-flaechen .prozess-flaeche img,
+#heat-prozess-flaechen .prozess-flaeche img,
 #semantische-prozess-flaeche .prozess-flaeche img,
 #london-prozess-flaeche .prozess-flaeche img,
-#impro-prozess-flaeche .prozess-flaeche img,
 #heat-prozess-flaeche .prozess-flaeche img,
 #paris-prozess-flaeche .prozess-flaeche img,
 #masterabschluss-prozess-flaechen .prozess-flaeche img,
@@ -553,14 +555,14 @@ button.raster__pfeil:focus-visible {
 }
 
 #einzigartigkeit-prozess-flaechen .prozess-flaeche,
+#impro-prozess-flaechen .prozess-flaeche,
 #zeitlose-prozess-flaechen .prozess-flaeche,
 #semantische-prozess-flaechen .prozess-flaeche,
 #london-prozess-flaechen .prozess-flaeche,
-#impro-prozess-flaeche .prozess-flaeche,
 #paris-prozess-flaechen .prozess-flaeche,
 #masterabschluss-prozess-flaechen .prozess-flaeche,
 #stunden-prozess-flaechen .prozess-flaeche,
-#heat-prozess-flaeche .prozess-flaeche {
+#heat-prozess-flaechen .prozess-flaeche {
   display: block;
   flex: 0 0 auto;
   grid-column: auto;
@@ -776,10 +778,6 @@ button.raster__pfeil:focus-visible {
   opacity: 1;
   transform: translateX(0);
 }
-#ueber-mich-titel.sichtbar:hover span:last-child {
-  transform: translateX(0) !important;
-}
-
 .overlay-grid .motion-dreierreihe {
   grid-column: 1 / -1;
   display: grid;
@@ -788,6 +786,74 @@ button.raster__pfeil:focus-visible {
 }
 .overlay-grid .motion-dreierreihe .overlay-bild-zoom { grid-column: auto; aspect-ratio: auto; }
 .overlay-grid .motion-dreierreihe video { width: 100%; height: auto; object-fit: contain; }
+
+#schweben-overlay-inhalt > .motion-dreierreihe:last-child {
+  position: relative;
+  padding-bottom: 64px;
+}
+
+#schweben-overlay-inhalt .schweben-pfeil-nach-oben {
+  top: auto;
+  bottom: 0;
+}
+
+#schweben-overlay-inhalt > .projektlauftext {
+  top: 1135px;
+}
+
+#semantische-overlay-inhalt > .projektlauftext {
+  top: 1170px;
+}
+
+#heat-overlay-inhalt > .projektlauftext {
+  top: 1230px;
+}
+
+#heat-overlay-inhalt .projekt-text span:first-child,
+#heat-overlay-inhalt .projekt-text .heat-flavour {
+  text-align: left;
+  transform: translateX(-100%);
+}
+
+#heat-overlay-inhalt .projekt-text span:nth-child(2) {
+  text-align: right;
+  transform: translateX(100%);
+}
+
+#heat-overlay-inhalt .projekt-text .heat-flavour {
+  text-align: center;
+}
+
+#heat-overlay-inhalt .projekt-text.sichtbar span {
+  transform: translateX(0);
+}
+
+#paris-overlay-inhalt > .projektlauftext {
+  top: 1236px;
+}
+
+#paris-overlay-inhalt .projekt-text span:first-child,
+#paris-overlay-inhalt .projekt-text span:last-child {
+  text-align: left;
+  transform: translateX(-100%);
+}
+
+#paris-overlay-inhalt .projekt-text span:nth-child(2) {
+  text-align: right;
+  transform: translateX(100%);
+}
+
+#paris-overlay-inhalt .projekt-text.sichtbar span {
+  transform: translateX(0);
+}
+
+#overlay-inhalt > .projektlauftext {
+  top: 1153px;
+}
+
+#schweben-overlay-inhalt > .motion-dreierreihe.projektlauftext-nachfolge {
+  margin-top: 230px;
+}
 
 #einzigartigkeit-overlay-inhalt > .overlay-bild-zoom.projektlauftext-nachfolge {
   grid-column: 1 / -1;
@@ -799,14 +865,69 @@ button.raster__pfeil:focus-visible {
 #einzigartigkeit-overlay-inhalt > .overlay-bild-zoom.projektlauftext-nachfolge video { display: block; width: 100%; height: auto; }
 #semantische-overlay-inhalt .semantische-paar { height: 360px; margin-top: 180px; }
 #semantische-overlay-inhalt .semantische-paar img { width: 100%; height: 100%; object-fit: contain; }
-#heat-overlay-inhalt .heat-poster,
 #heat-overlay-inhalt .heat-lightbox,
-#heat-overlay-inhalt .heat-sugar,
-#heat-overlay-inhalt .heat-truck { height: 360px; }
+#heat-overlay-inhalt .heat-truck {
+  grid-column: span 4;
+  height: 360px;
+}
+
+#heat-overlay-inhalt > .heat-sugar-poster-reihe {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+  margin-top: 180px;
+}
+
+#heat-overlay-inhalt .heat-sugar-poster-reihe .heat-sugar {
+  grid-column: 1 / 6;
+}
+
+#heat-overlay-inhalt .heat-sugar-poster-reihe .heat-poster {
+  grid-column: 6 / 9;
+}
+
+#heat-overlay-inhalt .heat-sugar-poster-reihe .heat-sugar,
+#heat-overlay-inhalt .heat-sugar-poster-reihe .heat-poster {
+  height: 550px;
+  margin: 0;
+}
+
+#heat-overlay-inhalt .heat-sugar-poster-reihe .heat-sugar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+}
+
+#heat-overlay-inhalt .heat-sugar-poster-reihe .heat-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+#heat-overlay-inhalt .heat-truck {
+  grid-column: 1 / 5;
+}
+
+#heat-overlay-inhalt .heat-truck img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+}
+
+#heat-overlay-inhalt .heat-lightbox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 #heat-overlay-inhalt .heat-poster img,
-#heat-overlay-inhalt .heat-lightbox img,
-#heat-overlay-inhalt .heat-sugar img,
-#heat-overlay-inhalt .heat-truck img { width: 100%; height: 100%; object-fit: contain; }
+#heat-overlay-inhalt .heat-sugar img { width: 100%; height: 100%; object-fit: contain; }
+
 .overlay-grid .masterabschluss-titel span,
 .overlay-grid .masterabschluss-titel span:first-child,
 .overlay-grid .masterabschluss-titel span:last-child {
@@ -847,6 +968,57 @@ button.raster__pfeil:focus-visible {
   min-height: 420px;
 }
 
+#masterabschluss-overlay-inhalt > .projektlauftext {
+  top: 1185px;
+}
+
+#masterabschluss-overlay-inhalt > .masterabschluss-media {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  row-gap: 16px;
+  align-items: start;
+  margin-top: 96px;
+}
+
+#masterabschluss-overlay-inhalt .masterabschluss-media .masterabschluss-mockup {
+  grid-column: auto;
+  height: auto;
+  aspect-ratio: 9 / 16;
+}
+
+#masterabschluss-overlay-inhalt .masterabschluss-media .masterabschluss-animation {
+  grid-column: 2;
+  justify-self: stretch;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+}
+
+#masterabschluss-overlay-inhalt .masterabschluss-media .masterabschluss-mockup img,
+#masterabschluss-overlay-inhalt .masterabschluss-media .masterabschluss-animation video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#masterabschluss-overlay-inhalt .masterabschluss-media .masterabschluss-mockup {
+  overflow: hidden;
+}
+
+#masterabschluss-overlay-inhalt .masterabschluss-media .masterabschluss-mockup img {
+  position: relative;
+  top: auto;
+  right: auto;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
 #masterabschluss-overlay-inhalt > .overlay-bild-zoom.nebeneinander {
   grid-column: span 4;
   height: auto;
@@ -865,9 +1037,10 @@ button.raster__pfeil:focus-visible {
 #masterabschluss-overlay-inhalt > .masterabschluss-media .masterabschluss-animation video {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   margin: 0;
   object-fit: contain;
+  object-position: right center;
 }
 
 #stunden-overlay-inhalt > .overlay-bild-zoom img[src="data/Layout 2/Layout_2-11.jpg"],
@@ -901,8 +1074,9 @@ button.raster__pfeil:focus-visible {
 .ueber-overlay__fenster > .projekt-overlay__schliessen { position: absolute; top: 8px; right: 12px; }
 .ueber-overlay__inhalt {
   position: relative;
+  container-type: inline-size;
   grid-template-columns: repeat(8, minmax(0, 1fr));
-  grid-template-rows: 500px 500px 180px 180px 180px 500px;
+  grid-template-rows: 564px 500px 180px 180px 180px 500px;
   column-gap: 16px;
   row-gap: 0;
   height: auto;
@@ -923,8 +1097,8 @@ button.raster__pfeil:focus-visible {
 .ueber-overlay__inhalt .ueber-startbild img {
   display: block;
   width: 100%;
-  height: auto;
-  object-fit: contain;
+  height: calc(66.67cqw + 64px);
+  object-fit: cover;
   object-position: center top;
   transition: transform 300ms ease;
 }
@@ -967,9 +1141,6 @@ button.raster__pfeil:focus-visible {
 .ueber-overlay__inhalt .projekt-text.sichtbar span {
   opacity: 1;
   transform: translateX(0);
-}
-#ueber-mich-titel.sichtbar:hover span:last-child {
-  transform: translateX(0) !important;
 }
 .ueber-overlay__inhalt .ueber-beschreibung {
   grid-column: 1 / span 6;
@@ -1055,11 +1226,6 @@ button.raster__pfeil:focus-visible {
   transform-origin: center;
   transition: transform 300ms ease;
 }
-.ueber-overlay__inhalt .ueber-portrait--rechts:hover {
-  width: 100%;
-  height: 900px;
-  transform: translateY(-40px);
-}
 .ueber-overlay__inhalt .ueber-portrait--rechts:hover img {
   transform: scale(1.08);
 }
@@ -1067,7 +1233,7 @@ button.raster__pfeil:focus-visible {
   position: absolute;
   top: auto;
   right: auto;
-  bottom: -8px;
+  bottom: -60px;
   left: 50%;
   margin: 0;
   transform: translateX(-50%);
