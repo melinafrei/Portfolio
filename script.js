@@ -1204,7 +1204,13 @@ const ueberMichTitel = document.querySelector("#ueber-mich-titel");
 ueberMichButton?.addEventListener("click", () => {
   ueberMichOverlay.hidden = false;
   ueberMichTitel?.classList.remove("sichtbar");
-  requestAnimationFrame(() => requestAnimationFrame(() => ueberMichTitel?.classList.add("sichtbar")));
+  ueberMichFenster?.scrollTo({ top: 0, behavior: "auto" });
+  requestAnimationFrame(() => {
+    ueberMichTitel?.getBoundingClientRect();
+    requestAnimationFrame(() => {
+      ueberMichTitel?.classList.add("sichtbar");
+    });
+  });
   document.querySelector("#startseite-projekte")?.classList.add("ueber-overlay-titel");
 });
 
@@ -1214,8 +1220,23 @@ ueberMichSchliessen?.addEventListener("click", () => {
   document.querySelector("#startseite-projekte")?.classList.remove("ueber-overlay-titel");
 });
 
+ueberMichOverlay?.addEventListener("click", (event) => {
+  if (event.target === ueberMichOverlay) ueberMichSchliessen?.click();
+});
+
 const ueberMichPfeil = document.querySelector(".ueber-startbild .overlay-pfeil-unten");
+const ueberMichPfeilNachOben = document.querySelector(".ueber-pfeil-nach-oben");
 const ueberMichFenster = document.querySelector(".ueber-overlay__fenster");
+ueberMichFenster?.addEventListener("scroll", () => {
+  if (!ueberMichFenster.scrollTop || !ueberMichTitel) return;
+  const titelPosition = ueberMichTitel.getBoundingClientRect();
+  if (titelPosition.top < ueberMichFenster.getBoundingClientRect().bottom && titelPosition.bottom > ueberMichFenster.getBoundingClientRect().top) {
+    ueberMichTitel.classList.add("sichtbar");
+  }
+});
 ueberMichPfeil?.addEventListener("click", () => {
   ueberMichFenster?.scrollTo({ top: 500, behavior: "smooth" });
+});
+ueberMichPfeilNachOben?.addEventListener("click", () => {
+  ueberMichFenster?.scrollTo({ top: 0, behavior: "smooth" });
 });
