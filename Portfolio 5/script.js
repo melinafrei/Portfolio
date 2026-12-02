@@ -1217,7 +1217,7 @@ ueberMichSchliessen?.addEventListener("click", () => {
 ueberMichButton?.addEventListener("click", () => {
   const portraitLinks = ueberMichOverlay.querySelector(".ueber-portrait--links");
   const portraitRechts = ueberMichOverlay.querySelector(".ueber-portrait--rechts");
-  portraitLinks?.style.setProperty("grid-column", "4 / span 5", "important");
+  portraitLinks?.style.setProperty("grid-column", "4 / span 4", "important");
   portraitLinks?.style.setProperty("grid-row", "3", "important");
   portraitLinks?.style.setProperty("width", "100%", "important");
   portraitRechts?.style.setProperty("grid-column", "1 / span 4", "important");
