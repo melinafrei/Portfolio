@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
 	   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="stylesheet" href="./style2.css?v=20261202h" />
+    <link rel="stylesheet" href="./style2.css?v=20261130r" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&display=swap" rel="stylesheet">
@@ -29,27 +29,17 @@
     </main>
     <h1 class="startseite-titel" id="startseite-projekte">Projekte</h1>
     <p class="startseite-name">Melina Frei</p>
-    <button class="startseite-ueber" id="ueber-mich-button" type="button">Über mich</button>
+    <button class="startseite-ueber" id="ueber-mich-button" type="button" onclick="document.querySelector('#ueber-mich-overlay').hidden = false; document.querySelector('#ueber-mich-titel').classList.remove('sichtbar'); requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector('#ueber-mich-titel').classList.add('sichtbar'))); document.querySelector('#startseite-projekte').classList.add('ueber-overlay-titel')">Über mich</button>
     <div class="start-scrollbar" role="scrollbar" aria-label="Startseite horizontal scrollen" aria-controls="startseiten-raster" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
         <span class="start-scrollbar__thumb"></span>
     </div>
 
     <div class="ueber-overlay" id="ueber-mich-overlay" hidden>
         <div class="ueber-overlay__fenster">
-            <button class="projekt-overlay__schliessen" id="ueber-mich-schliessen" type="button" aria-label="Overlay schliessen">×</button>
+            <button class="projekt-overlay__schliessen" type="button" aria-label="Overlay schliessen" onclick="document.querySelector('#ueber-mich-overlay').hidden = true; document.querySelector('#ueber-mich-titel').classList.remove('sichtbar'); document.querySelector('#startseite-projekte').classList.remove('ueber-overlay-titel')">×</button>
             <div class="ueber-overlay__inhalt overlay-grid">
                 <p class="projekt-text" id="ueber-mich-titel"><span>Melina</span><span>Frei</span></p>
-                <p class="ueber-beschreibung">Ich heisse Melina Frei, bin 19 Jahre alt und komme aus der Schweiz. Ich befinde mich zurzeit im sechsten Semester meiner Ausbildung an der Fachklasse Grafik in Luzern. Mein Interesse liegt vor allem in den Bereichen Branding, Plakatdesign, Animation und Webdesign. Ich lerne gerne neue Dinge dazu und der Umgang mit neuen Programmen und Tools macht mir Freude. Ich bin eine offene, engagierte und neugierige Person. Bei Projekten mag ich sowohl den Austausch im Team, arbeite aber auch gerne selbstständig für mich. Als Ausgleich interessiere ich mich in meiner Freizeit für Film, Kunst und Kultur und spiele mit Leidenschaft Theater.</p>
-                <div class="ueber-sprache">
-                    <h2>Sprachen:</h2>
-                    <p>Schweizerdeutsch (Muttersprache)<br>Deutsch (Muttersprache)<br>Englisch (Cambridge English Exam B2 First)<br>Französisch (B1)</p>
-                </div>
-                <div class="ueber-programme">
-                    <h2>Programmkenntnisse:</h2>
-                    <p>Adobe InDesign <br> Adobe Illustrator <br> Adobe Photoshop <br> Adobe Lightroom Classic <br> Adobe After Effects <br> Cavalry <br> Figma <br> Visual Studio Code</p>
-                </div>
-                <figure class="ueber-portrait ueber-portrait--links" style="grid-column:4 / span 5;"><img src="data/Portrait/Portrait-1.jpg" alt="Melina Frei sitzend"></figure>
-                <figure class="ueber-portrait ueber-portrait--rechts" style="grid-column:1 / span 4;"><img src="data/Portrait/Portrait-2.png" alt="Melina Frei stehend"></figure>
+                <p class="ueber-beschreibung">Hier finden Sie eine Auswahl meiner gestalterischen Arbeiten mit Schwerpunkt auf Grafik, Typografie und visueller Gestaltung.</p>
             </div>
         </div>
     </div>
@@ -219,7 +209,7 @@
                 </div>
             </div>
         </div>
-        <div class="overlay-scrollbar" role="scrollbar" aria-label="Projekt scrollen" aria-controls="einzigartigkeit-overlay-inhalt" aria-orientation="vertical" aria-valuemin="0" aria-valuenow="0" aria-valuemax="100" tabindex="0">
+        <div class="overlay-scrollbar" role="scrollbar" aria-label="Projekt scrollen" aria-controls="einzigartigkeit-overlay-inhalt" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
             <span class="overlay-scrollbar__thumb"></span>
         </div>
     </dialog>
@@ -457,12 +447,12 @@
                 </div>
             </div>
         </div>
-        <div class="overlay-scrollbar" role="scrollbar" aria-label="Projekt scrollen" aria-controls="stunden-overlay-inhalt" aria-orientation="vertical" aria-valuemin="0" aria-valuenow="0" aria-valuemax="100" tabindex="0">
+        <div class="overlay-scrollbar" role="scrollbar" aria-label="Projekt scrollen" aria-controls="stunden-overlay-inhalt" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
             <span class="overlay-scrollbar__thumb"></span>
         </div>
     </dialog>
 </body>
 
-<script src="./script.js?v=20261202i"></script>
+<script src="./script.js?v=20261130r"></script>
 
 </html>

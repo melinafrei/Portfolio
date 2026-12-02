@@ -1195,36 +1195,3 @@ document.querySelectorAll(".projekt-overlay").forEach((overlay) => {
   window.addEventListener("resize", aktualisiereProzessTitel);
   aktualisiereProzessTitel();
 });
-
-const ueberMichButton = document.querySelector("#ueber-mich-button");
-const ueberMichOverlay = document.querySelector("#ueber-mich-overlay");
-const ueberMichSchliessen = document.querySelector("#ueber-mich-schliessen");
-const ueberMichTitel = document.querySelector("#ueber-mich-titel");
-
-ueberMichButton?.addEventListener("click", () => {
-  ueberMichOverlay.hidden = false;
-  ueberMichTitel.classList.remove("sichtbar");
-  requestAnimationFrame(() => requestAnimationFrame(() => ueberMichTitel.classList.add("sichtbar")));
-  document.querySelector("#startseite-projekte")?.classList.add("ueber-overlay-titel");
-});
-
-ueberMichSchliessen?.addEventListener("click", () => {
-  ueberMichOverlay.hidden = true;
-  ueberMichTitel.classList.remove("sichtbar");
-  document.querySelector("#startseite-projekte")?.classList.remove("ueber-overlay-titel");
-});
-
-ueberMichOverlay?.addEventListener("transitionend", () => {});
-
-ueberMichButton?.addEventListener("click", () => {
-  const portraitLinks = ueberMichOverlay.querySelector(".ueber-portrait--links");
-  const portraitRechts = ueberMichOverlay.querySelector(".ueber-portrait--rechts");
-  portraitLinks?.style.setProperty("grid-column", "4 / span 5", "important");
-  portraitLinks?.style.setProperty("grid-row", "3", "important");
-  portraitLinks?.style.setProperty("width", "100%", "important");
-  portraitRechts?.style.setProperty("grid-column", "1 / span 4", "important");
-  portraitRechts?.style.setProperty("grid-row", "3", "important");
-  portraitRechts?.style.setProperty("width", "100%", "important");
-  portraitRechts?.style.setProperty("margin", "0", "important");
-  portraitRechts?.style.setProperty("align-self", "end", "important");
-});
