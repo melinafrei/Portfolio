@@ -6,6 +6,7 @@
 	   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <link rel="stylesheet" href="./style2.css?v=20261203-portrait-zoom" />
+    <link rel="stylesheet" href="./style-mobile.css?v=20261203-prozessbildhoehe" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&display=swap" rel="stylesheet">
@@ -27,16 +28,18 @@
         <div class="raster__spalte" id="spalte-masterabschluss" role="button" tabindex="0" aria-label="Masterabschluss Konzerte vergrössern"><img src="data/Masterabschlusskonzerte/Startbild.jpg" alt="Masterabschluss Konzerte"><span class="raster__projekt-titel">Masterabschluss Konzerte</span></div>
         <div class="raster__spalte" id="spalte-stunden" role="button" tabindex="0" aria-label="24 Stunden vergrössern"><img src="data/Layout 2/Layout_2-16.jpg" alt="24 Stunden"><span class="raster__projekt-titel">24 Stunden</span><button class="raster__pfeil raster__pfeil--links" type="button" aria-label="Zur ersten Spalte springen">←</button></div>
     </main>
-    <h1 class="startseite-titel" id="startseite-projekte">Projekte</h1>
-    <p class="startseite-name">Melina Frei</p>
-    <button class="startseite-ueber" id="ueber-mich-button" type="button">Über mich</button>
-    <div class="startseite-actions">
-        <nav class="startseite-sprache" aria-label="Sprache auswählen">
-            <a href="./index.html" lang="de" aria-current="page">DE</a>
-            <span aria-hidden="true">/</span>
-            <a href="./index_englisch.html" lang="en">EN</a>
-        </nav>
-    </div>
+    <header class="startseite-kopf">
+        <h1 class="startseite-titel" id="startseite-projekte">Projekte</h1>
+        <p class="startseite-name">Melina Frei</p>
+        <button class="startseite-ueber" id="ueber-mich-button" type="button">Über mich</button>
+        <div class="startseite-actions">
+            <nav class="startseite-sprache" aria-label="Sprache auswählen">
+                <a href="./index.html" lang="de" aria-current="page">DE</a>
+                <span aria-hidden="true">/</span>
+                <a href="./index_englisch.html" lang="en">EN</a>
+            </nav>
+        </div>
+    </header>
     <div class="start-scrollbar" role="scrollbar" aria-label="Startseite horizontal scrollen" aria-controls="startseiten-raster" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
         <span class="start-scrollbar__thumb"></span>
     </div>
@@ -475,6 +478,6 @@
     </dialog>
 </body>
 
-<script src="./script.js?v=20261202ueber-scroll-trigger"></script>
+<script src="./script.js?v=20261203-prozess-autoplay"></script>
 
 </html>

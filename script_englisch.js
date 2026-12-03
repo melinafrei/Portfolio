@@ -336,6 +336,13 @@ function initialisiereProzessBildreihe(raster) {
   }
 
   function aktualisiereBildhoehe() {
+    const groesstesSeitenverhaeltnis = Math.max(1, ...flaechen.map((flaeche) => {
+      const breite = flaeche.naturalWidth || flaeche.videoWidth;
+      const hoehe = flaeche.naturalHeight || flaeche.videoHeight;
+      return breite && hoehe ? breite / hoehe : 0;
+    }));
+    raster.style.setProperty("--prozess-seitenverhaeltnis", groesstesSeitenverhaeltnis);
+
     const rasterBreite = raster.clientWidth;
     if (!rasterBreite) return;
 
@@ -364,7 +371,10 @@ function initialisiereProzessBildreihe(raster) {
 
   markiereSichtbareBilder();
   aktualisiereBildhoehe();
-  flaechen.forEach((flaeche) => flaeche.addEventListener("load", aktualisiereBildhoehe));
+  flaechen.forEach((flaeche) => {
+    flaeche.addEventListener("load", aktualisiereBildhoehe);
+    flaeche.addEventListener("loadedmetadata", aktualisiereBildhoehe);
+  });
   window.addEventListener("resize", aktualisiereBildhoehe);
   new ResizeObserver(aktualisiereBildhoehe).observe(raster);
 
@@ -396,8 +406,11 @@ function initialisiereProzessBildreihe(raster) {
       });
     }
 
-    bewegtesBild.addEventListener("transitionend", (event) => {
-      if (event.propertyName !== "transform") return;
+    function beendeWechsel(event) {
+      if (event && (event.target !== bewegtesBild || event.propertyName !== "transform")) return;
+      window.clearTimeout(absicherung);
+      bewegtesBild.removeEventListener("transitionend", beendeWechsel);
+      bewegtesBild.removeEventListener("transitioncancel", beendeWechsel);
 
       if (!rueckwaerts) {
         flaechen.forEach((flaeche) => {
@@ -414,7 +427,11 @@ function initialisiereProzessBildreihe(raster) {
 
       markiereSichtbareBilder();
       animationLaeuft = false;
-    }, { once: true });
+    }
+
+    const absicherung = window.setTimeout(beendeWechsel, 700);
+    bewegtesBild.addEventListener("transitionend", beendeWechsel);
+    bewegtesBild.addEventListener("transitioncancel", beendeWechsel);
   }
 
   raster.addEventListener("click", (event) => {
@@ -435,10 +452,23 @@ function initialisiereProzessBildreihe(raster) {
   });
 
   const dialog = raster.closest("dialog");
-  window.setInterval(() => {
-    if (!dialog || !dialog.open || document.hidden || animationLaeuft) return;
-    verschiebe(-1);
-  }, 2000);
+  if (!dialog) return;
+
+  let wechselTimer;
+  function aktualisiereWechselTimer() {
+    window.clearInterval(wechselTimer);
+    if (dialog.open) {
+      wechselTimer = window.setInterval(() => {
+        if (dialog.open && !document.hidden) verschiebe(-1);
+      }, 2000);
+    }
+  }
+
+  new MutationObserver(aktualisiereWechselTimer).observe(dialog, {
+    attributes: true,
+    attributeFilter: ["open"],
+  });
+  aktualisiereWechselTimer();
 }
 
 function initialisiereProzessFlaechen(raster) {
@@ -1231,7 +1261,11 @@ ueberMichFenster?.addEventListener("scroll", () => {
   if (ueberMichTitel.getBoundingClientRect().top <= ausloesepunkt) ueberMichTitel.classList.add("sichtbar");
 });
 ueberMichPfeil?.addEventListener("click", () => {
-  ueberMichFenster?.scrollTo({ top: 500, behavior: "smooth" });
+  if (window.matchMedia("(max-width: 767px), (max-height: 500px) and (pointer: coarse)").matches) {
+    ueberMichTitel?.scrollIntoView({ behavior: "smooth", block: "start" });
+  } else {
+    ueberMichFenster?.scrollTo({ top: 500, behavior: "smooth" });
+  }
 });
 ueberMichPfeilNachOben?.addEventListener("click", () => {
   ueberMichFenster?.scrollTo({ top: 0, behavior: "smooth" });

@@ -1,0 +1,200 @@
+.startseite-kopf {
+  display: contents;
+}
+
+@media (max-width: 767px), (max-height: 500px) and (pointer: coarse) {
+  body {
+    --raster-abstand: 12px;
+    --spaltenbreite: clamp(100px, 34vw, 210px);
+    height: 100dvh;
+  }
+
+  .raster {
+    --spaltenbreite-geoeffnet: var(--spaltenbreite);
+    height: 100dvh;
+    padding-top: calc(60px + env(safe-area-inset-top));
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  }
+
+  .raster__spalte {
+    height: 100%;
+  }
+
+  .raster__projekt-titel,
+  .raster__pfeil,
+  .overlay-scrollbar {
+    display: none;
+  }
+
+  .startseite-kopf {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: calc(56px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+    background: #000;
+  }
+
+  .startseite-kopf > * {
+    position: static;
+    transform: none;
+    white-space: nowrap;
+  }
+
+  .startseite-kopf .startseite-titel,
+  .startseite-kopf .startseite-name,
+  .startseite-kopf .startseite-ueber,
+  .startseite-kopf .startseite-sprache {
+    font-size: clamp(10px, 3.4vw, 13px);
+  }
+
+  .startseite-ueber,
+  .startseite-sprache a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .start-scrollbar {
+    bottom: env(safe-area-inset-bottom);
+    height: 28px;
+  }
+
+  .start-scrollbar__thumb {
+    top: 11px;
+  }
+
+  .projekt-overlay,
+  .ueber-overlay__fenster {
+    width: 100%;
+    height: 100dvh;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    overscroll-behavior-y: contain;
+  }
+
+  .projekt-overlay__schliessen,
+  .ueber-overlay__fenster > .projekt-overlay__schliessen {
+    position: fixed;
+    top: max(8px, env(safe-area-inset-top));
+    right: max(8px, env(safe-area-inset-right));
+    z-index: 11;
+  }
+
+  .projekt-overlay .overlay-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .overlay-grid .projekt-text,
+  #masterabschluss-overlay-inhalt > .masterabschluss-titel,
+  .ueber-overlay__inhalt .projekt-text {
+    min-height: 0;
+    margin: 0;
+    padding: 20px 0;
+    font-size: clamp(1.875rem, 9.5vw, 4.25rem);
+    overflow-wrap: anywhere;
+  }
+
+  .overlay-grid .prozess-titel {
+    margin-top: 24px;
+    font-size: clamp(1.875rem, 9.5vw, 4.25rem);
+  }
+
+  .projekt-overlay .overlay-grid > .projektlauftext {
+    position: static;
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .projekt-overlay .overlay-grid .projektlauftext-nachfolge,
+  #schweben-overlay-inhalt > .motion-dreierreihe.projektlauftext-nachfolge,
+  #semantische-overlay-inhalt .semantische-paar,
+  #heat-overlay-inhalt > .heat-sugar-poster-reihe,
+  #masterabschluss-overlay-inhalt > .masterabschluss-media {
+    margin-top: 0;
+  }
+
+  .overlay-grid .motion-dreierreihe,
+  #einzigartigkeit-overlay-inhalt > .overlay-bild-zoom.projektlauftext-nachfolge,
+  #heat-overlay-inhalt > .heat-sugar-poster-reihe {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #heat-overlay-inhalt .heat-sugar-poster-reihe .heat-sugar,
+  #heat-overlay-inhalt .heat-sugar-poster-reihe .heat-poster {
+    grid-column: auto;
+    height: auto;
+  }
+
+  #heat-overlay-inhalt .heat-lightbox,
+  #heat-overlay-inhalt .heat-truck,
+  #semantische-overlay-inhalt .semantische-paar {
+    height: auto;
+  }
+
+  .overlay-grid .prozess-flaechen {
+    container-type: inline-size;
+    min-height: 0;
+    margin-bottom: 76px;
+  }
+
+  .overlay-grid .prozess-flaechen[id] .prozess-flaeche {
+    height: min(240px, 56vw, calc(72cqw / var(--prozess-seitenverhaeltnis, 1))) !important;
+    max-width: none !important;
+  }
+
+  .overlay-grid .prozess-nach-oben {
+    top: calc(100% + 20px);
+  }
+
+  #schweben-overlay-inhalt .schweben-pfeil-nach-oben {
+    top: auto;
+  }
+
+  .ueber-overlay__inhalt {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 0;
+  }
+
+  #ueber-mich-titel {
+    top: auto;
+  }
+
+  .ueber-overlay__inhalt .ueber-beschreibung,
+  .ueber-overlay__inhalt .ueber-sprache,
+  .ueber-overlay__inhalt .ueber-programme,
+  .ueber-overlay__inhalt .ueber-portrait--rechts {
+    margin: 0;
+    transform: none;
+  }
+
+  .ueber-overlay__inhalt .ueber-portrait--rechts {
+    height: auto;
+  }
+
+  .ueber-overlay__inhalt .ueber-portrait-ausschnitt {
+    position: relative;
+    width: 100%;
+  }
+
+  .ueber-overlay__inhalt .ueber-pfeil-nach-oben {
+    position: relative;
+    inset: auto;
+    align-self: center;
+    transform: none;
+  }
+
+  .ueber-overlay__fenster .mail {
+    top: auto;
+    overflow-wrap: anywhere;
+  }
+}
