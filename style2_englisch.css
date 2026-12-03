@@ -917,6 +917,10 @@ button.raster__pfeil:focus-visible {
   margin-top: 230px;
 }
 
+#einzigartigkeit-overlay-inhalt > .projektlauftext {
+  top: 1170px;
+}
+
 #einzigartigkeit-overlay-inhalt > .overlay-bild-zoom.projektlauftext-nachfolge {
   grid-column: 1 / -1;
   display: grid;

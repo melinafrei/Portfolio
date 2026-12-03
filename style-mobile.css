@@ -11,6 +11,11 @@
   font-size: clamp(0.8125rem, calc(0.53125rem + 0.46875vw), 0.875rem);
 }
 
+.projektlauftext > .projekt-jahr {
+  display: block;
+  margin-top: 16px;
+}
+
 @media (max-width: 960px), (max-height: 500px) and (pointer: coarse) {
   body {
     --raster-abstand: clamp(8px, 3vw, 16px);
