@@ -1270,7 +1270,7 @@ ueberMichFenster?.addEventListener("scroll", () => {
   if (ueberMichTitel.getBoundingClientRect().top <= ausloesepunkt) ueberMichTitel.classList.add("sichtbar");
 });
 ueberMichPfeil?.addEventListener("click", () => {
-  if (window.matchMedia("(max-width: 767px), (max-height: 500px) and (pointer: coarse)").matches) {
+  if (window.matchMedia("(max-width: 960px), (max-height: 500px) and (pointer: coarse)").matches) {
     ueberMichTitel?.scrollIntoView({ behavior: "smooth", block: "start" });
   } else {
     ueberMichFenster?.scrollTo({ top: 500, behavior: "smooth" });
