@@ -97,19 +97,23 @@
     min-height: 0;
     margin: 0;
     padding: 20px 0;
-    font-size: clamp(1.875rem, 9.5vw, 4.25rem);
+    font-size: 50px;
     overflow-wrap: anywhere;
+  }
+
+  .ueber-overlay__inhalt .projekt-text {
+    font-size: clamp(2rem, 10.5vw, 4.5rem);
   }
 
   .overlay-grid .prozess-titel {
     margin-top: 24px;
-    font-size: clamp(1.875rem, 9.5vw, 4.25rem);
+    font-size: 50px;
   }
 
   .projekt-overlay .overlay-grid > .projektlauftext {
     position: static;
     margin: 0 0 16px;
-    font-size: 14px;
+    font-size: 10px;
     line-height: 1.5;
   }
 

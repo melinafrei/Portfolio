@@ -327,6 +327,15 @@ function initialisiereProzessBildreihe(raster) {
   let flaechen = [...raster.querySelectorAll(".prozess-flaeche")];
   const abstand = 16;
   let animationLaeuft = false;
+  const istMasterabschluss = raster.id === "masterabschluss-prozess-flaechen";
+
+  function setzeBildposition(bild, davor) {
+    if (istMasterabschluss && typeof raster.moveBefore === "function") {
+      raster.moveBefore(bild, davor);
+    } else {
+      raster.insertBefore(bild, davor);
+    }
+  }
 
   function markiereSichtbareBilder() {
     flaechen.forEach((flaeche, index) => {
@@ -390,7 +399,7 @@ function initialisiereProzessBildreihe(raster) {
       flaechen.forEach((flaeche) => {
         flaeche.style.transition = "none";
       });
-      raster.insertBefore(bewegtesBild, flaechen[0]);
+      setzeBildposition(bewegtesBild, flaechen[0]);
       flaechen = [...raster.querySelectorAll(".prozess-flaeche")];
       flaechen.forEach((flaeche) => {
         flaeche.style.setProperty("--karussell-versatz", `${-schrittweite}px`);
@@ -416,7 +425,7 @@ function initialisiereProzessBildreihe(raster) {
         flaechen.forEach((flaeche) => {
           flaeche.style.transition = "none";
         });
-        raster.append(bewegtesBild);
+        setzeBildposition(bewegtesBild, null);
         flaechen = [...raster.querySelectorAll(".prozess-flaeche")];
         flaechen.forEach((flaeche) => {
           flaeche.style.setProperty("--karussell-versatz", "0px");
@@ -429,7 +438,7 @@ function initialisiereProzessBildreihe(raster) {
       animationLaeuft = false;
     }
 
-    const absicherung = window.setTimeout(beendeWechsel, 700);
+    const absicherung = window.setTimeout(beendeWechsel, istMasterabschluss ? 900 : 700);
     bewegtesBild.addEventListener("transitionend", beendeWechsel);
     bewegtesBild.addEventListener("transitioncancel", beendeWechsel);
   }

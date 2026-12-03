@@ -636,6 +636,11 @@ button.raster__pfeil:focus-visible {
   transition: transform 600ms ease;
 }
 
+#masterabschluss-prozess-flaechen .prozess-flaeche {
+  transform: translate3d(var(--karussell-versatz, 0px), 0, 0);
+  transition: transform 800ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 #masterabschluss-prozess-flaechen .prozess-flaeche video {
   display: block;
   width: 100%;
