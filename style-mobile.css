@@ -108,7 +108,7 @@
 
   .projekt-overlay__schliessen,
   .ueber-overlay__fenster > .projekt-overlay__schliessen {
-    position: fixed;
+    position: absolute;
     top: max(8px, env(safe-area-inset-top));
     right: max(8px, env(safe-area-inset-right));
     z-index: 11;
