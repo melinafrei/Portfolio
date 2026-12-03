@@ -14,6 +14,8 @@ html {
 }
 
 body {
+  --spaltenbreite: calc(13.333333vw - 17.066667px);
+  --raster-abstand: 16px;
   background-color: black;
   height: 100vh;
   overflow-x: auto;
@@ -26,21 +28,26 @@ body::-webkit-scrollbar {
 }
 
 .raster {
-  --spaltenbreite: calc(13.333333vw - 17.066667px);
+  --spaltenbreite-geoeffnet: calc(53.333332vw - 20.266668px);
   display: flex;
-  gap: 16px;
+  gap: var(--raster-abstand);
   width: max-content;
   height: 100vh;
-  padding: 64px 16px 16px;
+  padding: 64px var(--raster-abstand) 16px;
   padding-bottom: 64px;
+  transition: margin-left 500ms ease;
+}
+
+.raster:has(#spalte-stunden > img:hover) {
+  margin-left: calc(var(--spaltenbreite) - var(--spaltenbreite-geoeffnet));
 }
 
 .startseite-titel {
   position: fixed;
   z-index: 2;
   top: 32px;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  left: calc(5 * var(--spaltenbreite) + 6 * var(--raster-abstand));
+  transform: translateY(-50%);
   margin: 0;
   color: #650018;
   font-family: "Montserrat", Arial, sans-serif;
@@ -68,7 +75,7 @@ body::-webkit-scrollbar {
   position: fixed;
   z-index: 2;
   top: 32px;
-  right: 16px;
+  left: calc(7 * var(--spaltenbreite) + 8 * var(--raster-abstand));
   transform: translateY(-50%);
   display: flex;
   align-items: center;
@@ -76,7 +83,13 @@ body::-webkit-scrollbar {
 }
 
 .startseite-ueber {
+  position: fixed;
+  z-index: 2;
+  top: 32px;
+  left: calc(6 * var(--spaltenbreite) + 7 * var(--raster-abstand));
+  transform: translateY(-50%);
   margin: 0;
+  padding: 0;
   color: #fff;
   font-family: "Montserrat", Arial, sans-serif;
   font-size: 20px;
@@ -102,6 +115,12 @@ body::-webkit-scrollbar {
   color: #650018;
 }
 
+@media (max-width: 700px) {
+  .startseite-ueber {
+    top: 50px;
+  }
+}
+
 .startseite-sprache {
   display: flex;
   align-items: center;
@@ -110,6 +129,13 @@ body::-webkit-scrollbar {
   font-family: "Montserrat", Arial, sans-serif;
   font-size: 14px;
   line-height: 1;
+}
+
+@media (max-width: 550px) {
+  .startseite-sprache {
+    gap: 2px;
+    font-size: 12px;
+  }
 }
 
 .startseite-sprache a {
@@ -174,9 +200,8 @@ body::-webkit-scrollbar {
   transition: flex-basis 500ms ease;
 }
 
-.raster__spalte:has(img:hover),
-.raster__spalte:has(video:hover) {
-  flex: 0 0 calc(53.333332vw - 20.266668px);
+.raster__spalte:has(img:hover, video:hover) {
+  flex: 0 0 var(--spaltenbreite-geoeffnet);
 }
 
 .raster__spalte img,
@@ -830,7 +855,7 @@ button.raster__pfeil:focus-visible {
 }
 
 #schweben-overlay-inhalt > .projektlauftext {
-  top: 1135px;
+  top: 1151px;
 }
 
 #semantische-overlay-inhalt > .projektlauftext {
@@ -996,12 +1021,37 @@ button.raster__pfeil:focus-visible {
   align-items: start;
 }
 
+#schweben-overlay-inhalt > .overlay-bild-zoom--start,
+#einzigartigkeit-overlay-inhalt > .overlay-bild-zoom--start,
+#masterabschluss-overlay-inhalt > .overlay-bild-zoom--start {
+  container-type: inline-size;
+}
+
+#schweben-overlay-inhalt > .overlay-bild-zoom--start video {
+  --startbild-hoehenverhaeltnis: 982 / 1512;
+}
+
+#einzigartigkeit-overlay-inhalt > .overlay-bild-zoom--start img {
+  --startbild-hoehenverhaeltnis: 4092 / 6277;
+}
+
+#masterabschluss-overlay-inhalt > .overlay-bild-zoom--start img {
+  --startbild-hoehenverhaeltnis: 4092 / 6262;
+}
+
+#schweben-overlay-inhalt > .overlay-bild-zoom--start video,
+#einzigartigkeit-overlay-inhalt > .overlay-bild-zoom--start img,
+#masterabschluss-overlay-inhalt > .overlay-bild-zoom--start img {
+  height: calc(100cqw * (var(--startbild-hoehenverhaeltnis)) + 22px);
+  object-fit: cover;
+}
+
 #masterabschluss-overlay-inhalt > .masterabschluss-titel {
   min-height: 420px;
 }
 
 #masterabschluss-overlay-inhalt > .projektlauftext {
-  top: 1185px;
+  top: 1217px;
 }
 
 #masterabschluss-overlay-inhalt > .masterabschluss-media {
@@ -1011,7 +1061,7 @@ button.raster__pfeil:focus-visible {
   column-gap: 16px;
   row-gap: 16px;
   align-items: start;
-  margin-top: 144px;
+  margin-top: 254px;
 }
 
 #masterabschluss-overlay-inhalt .masterabschluss-media .masterabschluss-mockup {
@@ -1108,7 +1158,7 @@ button.raster__pfeil:focus-visible {
   position: relative;
   container-type: inline-size;
   grid-template-columns: repeat(8, minmax(0, 1fr));
-  grid-template-rows: 564px 500px 180px 180px 180px 500px;
+  grid-template-rows: 564px 520px 180px 180px 180px 500px;
   column-gap: 16px;
   row-gap: 0;
   height: auto;
@@ -1145,7 +1195,7 @@ button.raster__pfeil:focus-visible {
   flex-direction: column;
   justify-content: center;
   align-items: stretch;
-  margin: 0;
+  margin: 0 0 20px;
   padding: 32px 12px;
   color: #fff;
   font-family: "Montserrat", Arial, sans-serif;
@@ -1243,8 +1293,7 @@ button.raster__pfeil:focus-visible {
   overflow: hidden;
   transition: none;
 }
-.ueber-overlay__inhalt .ueber-portrait--links img,
-.ueber-overlay__inhalt .ueber-portrait--rechts img {
+.ueber-overlay__inhalt .ueber-portrait--links img {
   display: block;
   width: 100%;
   height: 100%;
@@ -1253,13 +1302,11 @@ button.raster__pfeil:focus-visible {
   transition: none;
   transform: none;
 }
-.ueber-overlay__inhalt .ueber-portrait--rechts img {
-  object-position: right bottom;
-  transform-origin: center;
-  transition: transform 300ms ease;
-}
-.ueber-overlay__inhalt .ueber-portrait--rechts:hover img {
-  transform: scale(1.08);
+.ueber-overlay__inhalt .ueber-portrait-ausschnitt {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(100%, 600px);
 }
 .ueber-pfeil-nach-oben {
   position: absolute;

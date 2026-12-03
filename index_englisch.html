@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
 	   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="stylesheet" href="./style2_englisch.css?v=20261202language-toggle" />
+    <link rel="stylesheet" href="./style2_englisch.css?v=20261203-portrait-zoom" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&display=swap" rel="stylesheet">
@@ -23,14 +23,14 @@
         <div class="raster__spalte" id="spalte-10" role="button" tabindex="0" aria-label="London-Projekt vergrössern"><img src="data/London Projekt/London_Projekt-28.jpg" alt=""><span class="raster__projekt-titel">Just Around the Corner</span></div>
         <div class="raster__spalte" id="spalte-impro" role="button" tabindex="0" aria-label="Impro Bzez vergrössern" onclick="document.querySelector('#impro-overlay').showModal()"><video src="data/Impro Bzez/Startbild_Gl5_Raum.mp4" autoplay muted loop playsinline></video><span class="raster__projekt-titel">Impro Bzez</span></div>
         <div class="raster__spalte" id="spalte-heat" role="button" tabindex="0" aria-label="Heat – Sip of Flavour vergrössern"><img src="data/Heat - Sip of Flavour/cup.jpg" alt=""><span class="raster__projekt-titel">Heat – Sip of Flavour</span></div>
-        <div class="raster__spalte" id="spalte-paris" role="button" tabindex="0" aria-label="Hesch du das scho ghört? vergrössern"><img src="data/Paris Vorprojekt/Paris_Vorprojekt-14.jpg" alt="Hesch du das scho ghört?"><span class="raster__projekt-titel">Have You Heard About That?</span></div>
+        <div class="raster__spalte" id="spalte-paris" role="button" tabindex="0" aria-label="Hesch du das scho ghört? vergrössern"><img src="data/Paris Vorprojekt/Paris_Vorprojekt-14.jpg" alt="Hesch du das scho ghört?"><span class="raster__projekt-titel">Did You Ever Hear About It?</span></div>
         <div class="raster__spalte" id="spalte-masterabschluss" role="button" tabindex="0" aria-label="Masterabschluss Konzerte vergrössern"><img src="data/Masterabschlusskonzerte/Startbild.jpg" alt="Masterabschluss Konzerte"><span class="raster__projekt-titel">Master's Graduation Concerts</span></div>
         <div class="raster__spalte" id="spalte-stunden" role="button" tabindex="0" aria-label="24 Stunden vergrössern"><img src="data/Layout 2/Layout_2-16.jpg" alt="24 Stunden"><span class="raster__projekt-titel">24 Hours</span><button class="raster__pfeil raster__pfeil--links" type="button" aria-label="Zur ersten Spalte springen">←</button></div>
     </main>
     <h1 class="startseite-titel" id="startseite-projekte">Projects</h1>
     <p class="startseite-name">Melina Frei</p>
+    <button class="startseite-ueber" id="ueber-mich-button" type="button">About Me</button>
     <div class="startseite-actions">
-        <button class="startseite-ueber" id="ueber-mich-button" type="button">About Me</button>
         <nav class="startseite-sprache" aria-label="Select language">
             <a href="./index.html" lang="de">DE</a>
             <span aria-hidden="true">/</span>
@@ -56,7 +56,7 @@
                     <h2>Program Skills:</h2>
                     <p>Adobe InDesign <br> Adobe Illustrator <br> Adobe Photoshop <br> Adobe Lightroom Classic <br> Adobe After Effects <br> Cavalry <br> Figma <br> Visual Studio Code</p>
                 </div>
-                <figure class="ueber-portrait ueber-portrait--rechts"><img src="data/Portrait/Portrait-1.jpg" alt="Melina Frei sitzend"></figure>
+                <figure class="ueber-portrait ueber-portrait--rechts"><div class="overlay-bild-zoom ueber-portrait-ausschnitt"><img src="data/Portrait/Portrait-1.jpg" alt="Melina Frei sitzend"></div></figure>
                 <button class="prozess-nach-oben ueber-pfeil-nach-oben" type="button" aria-label="Zum Anfang des Über-mich-Bereichs springen"></button>
             </div>
             <div class="mail"><p><a href="mailto:melinafrei@icloud.com">melinafrei@icloud.ch</a></p></div>
@@ -356,7 +356,7 @@
         <button class="projekt-overlay__schliessen" type="button" aria-label="Overlay schliessen">×</button>
         <div class="overlay-grid" id="paris-overlay-inhalt">
             <div class="overlay-bild-zoom overlay-bild-zoom--start"><img src="data/Paris Vorprojekt/Paris_Vorprojekt-14.jpg" alt="Hesch du das scho ghört?"><button class="overlay-pfeil-unten" type="button" aria-label="Zum nächsten Inhalt scrollen"></button></div>
-            <p class="projekt-text"><span>Have You</span><span>Heard</span><span>About That?</span></p>
+            <p class="projekt-text"><span>Did You</span><span> Ever Hear</span><span>About It?</span></p>
             <p class="projektlauftext">I was sitting on a step, sketching in my sketchbook. All around me, the sounds of the city blended together: cars driving past, people talking to each other and, in between, the quieter sounds of nature. This moment became the inspiration for my brochure. I had about two weeks to collect materials and design it. I wanted to bring these sounds onto paper. Page by page, the sounds become louder and the layout more playful. This is intended to create the feeling of being right in the middle of everything while flipping through the brochure.</p>
             <div class="overlay-bild-zoom projektlauftext-nachfolge"><img src="data/Paris Vorprojekt/Paris_Vorprojekt-8.jpg" alt="Hesch du das scho ghört?"></div>
             <div class="overlay-bild-zoom nebeneinander"><img src="data/Paris Vorprojekt/Paris_Vorprojekt-2.jpg" alt="Hesch du das scho ghört?"></div>
