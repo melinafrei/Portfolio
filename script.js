@@ -1279,3 +1279,28 @@ ueberMichPfeil?.addEventListener("click", () => {
 ueberMichPfeilNachOben?.addEventListener("click", () => {
   ueberMichFenster?.scrollTo({ top: 0, behavior: "smooth" });
 });
+
+document.querySelectorAll(".projekt-overlay, .ueber-overlay__fenster").forEach((overlay) => {
+  const pfeil = overlay.querySelector(".overlay-pfeil-unten");
+  const startmedium = pfeil?.closest(".overlay-bild-zoom--start, .ueber-startbild");
+  const titel = overlay.querySelector(".projekt-text");
+  if (!startmedium || !titel) return;
+
+  function aktualisierePfeil() {
+    const fenster = overlay.getBoundingClientRect();
+    const bild = startmedium.getBoundingClientRect();
+    const titelKante = titel.getBoundingClientRect().top;
+    const nurStartmediumSichtbar = fenster.height > 0 && bild.bottom > fenster.top
+      && bild.top < fenster.bottom && titelKante >= fenster.bottom;
+    pfeil.classList.toggle("mobile-pfeil-sichtbar", nurStartmediumSichtbar);
+  }
+
+  overlay.addEventListener("scroll", aktualisierePfeil, { passive: true });
+  const groessenBeobachter = new ResizeObserver(aktualisierePfeil);
+  groessenBeobachter.observe(startmedium);
+  groessenBeobachter.observe(overlay);
+  new MutationObserver(aktualisierePfeil).observe(overlay.closest(".ueber-overlay") || overlay, {
+    attributes: true,
+    attributeFilter: ["open", "hidden"],
+  });
+});

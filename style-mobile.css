@@ -34,9 +34,21 @@
 
   .raster__projekt-titel,
   .raster__pfeil,
-  .overlay-pfeil-unten,
   .overlay-scrollbar {
     display: none;
+  }
+
+  .overlay-pfeil-unten,
+  .ueber-overlay__inhalt .ueber-startbild .overlay-pfeil-unten {
+    position: fixed;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 10;
+    visibility: hidden;
+  }
+
+  .overlay-pfeil-unten.mobile-pfeil-sichtbar,
+  .ueber-overlay__inhalt .ueber-startbild .mobile-pfeil-sichtbar {
+    visibility: visible;
   }
 
   .startseite-kopf {
@@ -128,6 +140,10 @@
     margin: 0 0 var(--overlay-abstand);
     font-size: var(--overlay-textgroesse);
     line-height: 1.5;
+  }
+
+  .projekt-overlay #heat-overlay-inhalt > .projektlauftext {
+    transform: translateY(-12px);
   }
 
   .projekt-overlay .overlay-grid .projektlauftext-nachfolge,
