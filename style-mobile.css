@@ -145,6 +145,7 @@
 
   .overlay-grid .prozess-flaechen {
     container-type: inline-size;
+    width: 100%;
     min-height: 0;
     margin-bottom: 76px;
   }

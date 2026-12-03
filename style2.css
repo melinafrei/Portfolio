@@ -1010,10 +1010,6 @@ button.raster__pfeil:focus-visible {
   transform: translateX(0);
 }
 
-#masterabschluss-overlay .masterabschluss-titel.sichtbar:hover span:nth-child(2) {
-  transform: translateX(100%);
-}
-
 #masterabschluss-overlay .masterabschluss-titel.sichtbar span:last-child {
   transform: translateX(0);
 }
@@ -1048,6 +1044,7 @@ button.raster__pfeil:focus-visible {
 }
 
 #masterabschluss-overlay-inhalt > .masterabschluss-titel {
+  width: 100%;
   min-height: 420px;
 }
 
