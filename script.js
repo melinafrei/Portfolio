@@ -574,7 +574,7 @@ document.querySelectorAll(".prozess-flaechen").forEach(initialisiereProzessFlaec
   if (!overlayGrid) return;
 
   const videoContainer = [...overlayGrid.querySelectorAll(".overlay-bild-zoom")].filter((element) =>
-    element.querySelector('video[src^="data/Motion-Graphics-1/"]')
+    element.querySelector('video[data-src^="data/Motion-Graphics-1/"]')
   );
 
   if (videoContainer.length !== 12) return;
@@ -1304,3 +1304,48 @@ document.querySelectorAll(".projekt-overlay, .ueber-overlay__fenster").forEach((
     attributeFilter: ["open", "hidden"],
   });
 });
+
+(function initialisiereVideoWiedergabe() {
+  const videos = document.querySelectorAll("video[data-src]");
+  const dialoge = document.querySelectorAll("dialog");
+  const sichtbareVideos = new Set();
+  const mindestAnteil = 0.001;
+
+  function aktualisiereWiedergabe() {
+    const modalerDialog = document.querySelector("dialog:modal");
+
+    videos.forEach((video) => {
+      const dialog = video.closest("dialog");
+      const darfAbspielen = !document.hidden
+        && sichtbareVideos.has(video)
+        && (!dialog || dialog.open)
+        && (!modalerDialog || dialog === modalerDialog);
+
+      if (!darfAbspielen) {
+        video.pause();
+        return;
+      }
+
+      if (!video.hasAttribute("src")) video.src = video.dataset.src;
+      if (video.paused) video.play().catch(() => {});
+    });
+  }
+
+  const videoBeobachter = new IntersectionObserver((eintraege) => {
+    eintraege.forEach(({ target, isIntersecting, intersectionRatio }) => {
+      if (isIntersecting && intersectionRatio >= mindestAnteil) {
+        sichtbareVideos.add(target);
+      } else {
+        sichtbareVideos.delete(target);
+      }
+    });
+    aktualisiereWiedergabe();
+  }, { threshold: mindestAnteil });
+
+  videos.forEach((video) => videoBeobachter.observe(video));
+  const dialogBeobachter = new MutationObserver(aktualisiereWiedergabe);
+  dialoge.forEach((dialog) => dialogBeobachter.observe(dialog, {
+    attributeFilter: ["open"],
+  }));
+  document.addEventListener("visibilitychange", aktualisiereWiedergabe);
+})();
