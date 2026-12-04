@@ -574,7 +574,7 @@ document.querySelectorAll(".prozess-flaechen").forEach(initialisiereProzessFlaec
   if (!overlayGrid) return;
 
   const videoContainer = [...overlayGrid.querySelectorAll(".overlay-bild-zoom")].filter((element) =>
-    element.querySelector('video[src^="data/Motion Graphics 1/"]')
+    element.querySelector('video[src^="data/Motion-Graphics-1/"]')
   );
 
   if (videoContainer.length !== 12) return;

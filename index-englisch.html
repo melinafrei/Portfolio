@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+	   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="./style2-englisch.css?v=1" />
+    <link rel="stylesheet" href="./style-mobile.css?v=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&display=swap" rel="stylesheet">
+
+    <title>Melina Frei</title>
+    <meta name="description" content="Portfolio von Melina Frei" />
+</head>
+
+<body>
+    <main class="raster" id="startseiten-raster" aria-label="Raster mit zehn Spalten">
+        <div class="raster__spalte" id="spalte-einzigartigkeit" role="button" tabindex="0" aria-label="Einzigartigkeit vergrössern"><img src="data/Einzigartigkeit/Startbild.jpg?v=1" alt=""><span class="raster__projekt-titel">Uniqueness</span><button class="raster__pfeil raster__pfeil--rechts" type="button" aria-label="Zur zehnten Spalte springen">→</button></div>
+        <div class="raster__spalte" id="spalte-zeitlose" role="button" tabindex="0" aria-label="Zeitlose Klassiker vergrössern"><img src="data/Layout-1/Layout-1-15.jpg?v=1" alt=""><span class="raster__projekt-titel">Timeless Classics</span></div>
+        <div class="raster__spalte" id="spalte-schweben" role="button" tabindex="0" aria-label="Schweben-Projekt vergrössern"><video src="data/Motion-Graphics-1/Startbild.mp4?v=1" autoplay muted loop playsinline></video><span class="raster__projekt-titel">The Floating</span></div>
+        <div class="raster__spalte" id="spalte-semantische" role="button" tabindex="0" aria-label="Semantische Typografie vergrössern"><img src="data/Semantische-Typografie/Semantische-Typografie-5.jpg?v=1" alt=""><span class="raster__projekt-titel">Semantic Typography</span></div>
+        <div class="raster__spalte" id="spalte-10" role="button" tabindex="0" aria-label="London-Projekt vergrössern"><img src="data/London-Projekt/London-Projekt-28.jpg?v=1" alt=""><span class="raster__projekt-titel">Just Around the Corner</span></div>
+        <div class="raster__spalte" id="spalte-impro" role="button" tabindex="0" aria-label="Impro Bzez vergrössern" onclick="document.querySelector('#impro-overlay').showModal()"><video src="data/Impro-Bzez/Startbild-Gl5-Raum.mp4?v=1" autoplay muted loop playsinline></video><span class="raster__projekt-titel">Impro Bzez</span></div>
+        <div class="raster__spalte" id="spalte-heat" role="button" tabindex="0" aria-label="Heat – Sip of Flavour vergrössern"><img src="data/Heat-Sip-of-Flavour/cup.jpg?v=1" alt=""><span class="raster__projekt-titel">Heat – Sip of Flavour</span></div>
+        <div class="raster__spalte" id="spalte-paris" role="button" tabindex="0" aria-label="Hesch du das scho ghört? vergrössern"><img src="data/Paris-Vorprojekt/Paris-Vorprojekt-14.jpg?v=1" alt="Hesch du das scho ghört?"><span class="raster__projekt-titel">Did You Ever Hear About It?</span></div>
+        <div class="raster__spalte" id="spalte-masterabschluss" role="button" tabindex="0" aria-label="Masterabschluss Konzerte vergrössern"><img src="data/Masterabschlusskonzerte/Startbild.jpg?v=1" alt="Masterabschluss Konzerte"><span class="raster__projekt-titel">Master's Graduation Concerts</span></div>
+        <div class="raster__spalte" id="spalte-stunden" role="button" tabindex="0" aria-label="24 Stunden vergrössern"><img src="data/Layout-2/Layout-2-16.jpg?v=1" alt="24 Stunden"><span class="raster__projekt-titel">24 Hours</span><button class="raster__pfeil raster__pfeil--links" type="button" aria-label="Zur ersten Spalte springen">←</button></div>
+    </main>
+    <header class="startseite-kopf">
+        <p class="startseite-name">Melina Frei</p>
+        <h1 class="startseite-titel" id="startseite-projekte">Projects</h1>
+        <button class="startseite-ueber" id="ueber-mich-button" type="button">About Me</button>
+        <div class="startseite-actions">
+            <nav class="startseite-sprache" aria-label="Select language">
+                <a href="./index.html" lang="de">DE</a>
+                <span aria-hidden="true">/</span>
+                <a href="./index-englisch.html" lang="en" aria-current="page">EN</a>
+            </nav>
+        </div>
+    </header>
+    <div class="start-scrollbar" role="scrollbar" aria-label="Startseite horizontal scrollen" aria-controls="startseiten-raster" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+        <span class="start-scrollbar__thumb"></span>
+    </div>
+
+    <div class="ueber-overlay" id="ueber-mich-overlay" hidden>
+        <div class="ueber-overlay__fenster">
+            <button class="projekt-overlay__schliessen" id="ueber-mich-schliessen" type="button" aria-label="Overlay schliessen">×</button>
+            <div class="ueber-overlay__inhalt overlay-grid">
+                <figure class="ueber-startbild ueber-overlay-bild"><img src="data/Portrait/Portrait-3.jpg?v=1" alt="Melina Frei"><button class="overlay-pfeil-unten" type="button" aria-label="Zum nächsten Inhalt scrollen"></button></figure>
+                <p class="projekt-text" id="ueber-mich-titel"><span>Melina</span><span>Frei</span></p>
+                <p class="ueber-beschreibung">My name is Melina Frei, I am 18 years old and I come from Switzerland. I am currently in the fifth semester of my studies at the School of Graphic Design in Lucerne. My main interests are branding, poster design, animation and web design. I enjoy learning new things and exploring new programmes and tools. I would describe myself as an open-minded, dedicated and curious person. When working on projects, I enjoy exchanging ideas and working together as a team, but I also like working independently. In my free time, I am interested in film, art and culture. I am also passionate about acting and enjoy being on stage.</p>
+                <div class="ueber-sprache">
+                    <h2>Languages:</h2>
+                    <p>Swiss German (Mother Tongue)<br>German (Mother Tongue)<br>English (Cambridge English Exam B2 First)<br>French (B1)</p>
+                </div>
+                <div class="ueber-programme">
+                    <h2>Program Skills:</h2>
+                    <p>Adobe InDesign <br> Adobe Illustrator <br> Adobe Photoshop <br> Adobe Lightroom Classic <br> Adobe After Effects <br> Cavalry <br> Figma <br> Visual Studio Code</p>
+                </div>
+                <figure class="ueber-portrait ueber-portrait--rechts"><div class="overlay-bild-zoom ueber-portrait-ausschnitt"><img src="data/Portrait/Portrait-1.jpg?v=1" alt="Melina Frei sitzend"></div></figure>
+                <button class="prozess-nach-oben ueber-pfeil-nach-oben" type="button" aria-label="Zum Anfang des Über-mich-Bereichs springen"></button>
+            </div>
+            <div class="mail"><p><a href="mailto:melinafrei@icloud.com">melinafrei@icloud.ch</a></p></div>
+        </div>
+    </div>
+
+    <dialog class="projekt-overlay" aria-label="London-Projekt" id="london-overlay">
+        <button class="projekt-overlay__schliessen" type="button" aria-label="Overlay schliessen">×</button>
+        <div class="overlay-grid" id="overlay-inhalt">
+            <div class="overlay-bild-zoom overlay-bild-zoom--start"><img src="data/London-Projekt/London-Projekt-28.jpg?v=1" alt="London-Projekt"><button class="overlay-pfeil-unten" type="button" aria-label="Zum nächsten Inhalt scrollen"></button></div>
+            <p class="projekt-text"><span>Just Around</span><span>the corner</span></p>
+            <p class="projektlauftext">
+               I left the library with the smell of books still lingering in my nose. Dark clouds were gathering in the sky, and fog was slowly drifting through the streets. With my headphones on, I started walking until the first raindrops began to fall. I quickly took shelter from the rain in a corner shop. These impressions inspired me to create a book, which I had five weeks to design. It brings together the impressions of 20 students from Fachklasse Grafik and materials collected in London. The book focuses on 20 corner shops, connected through playful typography, image pages and transparent text pages. These text pages capture thoughts inspired by the images without completely covering them.
+            <time class="projekt-jahr" datetime="2026">2026</time></p>
+            
+            <div class="overlay-bild-zoom projektlauftext-nachfolge"><img src="data/London-Projekt/London-Projekt-20.jpg?v=1" alt="London-Projekt"></div>
+            <div class="overlay-bild-zoom nebeneinander"><img src="data/London-Projekt/London-Projekt-2.jpg?v=1" alt="London-Projekt"></div>
+            <div class="overlay-bild-zoom nebeneinander"><img src="data/London-Projekt/London-Projekt-3.jpg?v=1" alt="London-Projekt"></div>
+            <div class="overlay-bild-zoom"><img src="data/London-Projekt/London-Projekt-4.jpg?v=1" alt="London-Projekt"></div>
+            <div class="overlay-bild-zoom"><img src="data/London-Projekt/London-Projekt-23.jpg?v=1" alt="London-Projekt"></div>
+            <div class="overlay-bild-zoom nebeneinander"><img src="data/London-Projekt/London-Projekt-15.jpg?v=1" alt="London-Projekt"></div>
+            <div class="overlay-bild-zoom nebeneinander"><img src="data/London-Projekt/London-Projekt-7.jpg?v=1" alt="London-Projekt"></div>
+            <div class="overlay-bild-zoom"><img src="data/London-Projekt/London-Projekt-24.jpg?v=1" alt="London-Projekt"></div>
+            <h2 class="prozess-titel">Process</h2>
+            <div class="prozess-flaechen" id="london-prozess-flaechen" aria-hidden="true">
+                <img class="prozess-flaeche prozess-flaeche--links" data-position="links" role="button" tabindex="0" aria-label="Entwurf 1 anzeigen" src="data/London-Projekt/Entwuerfe/Entwurf1.jpg?v=1" alt="Entwurf 1">
+                <img class="prozess-flaeche" data-position="mitte" role="button" tabindex="0" aria-label="Entwurf 2 anzeigen" src="data/London-Projekt/Entwuerfe/Entwurf2.jpg?v=1" alt="Entwurf 2">
+                <img class="prozess-flaeche prozess-flaeche--rechts" data-position="rechts" role="button" tabindex="0" aria-label="Entwurf 3 anzeigen" src="data/London-Projekt/Entwuerfe/Entwurf3.jpg?v=1" alt="Entwurf 3">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 4 anzeigen" src="data/London-Projekt/Entwuerfe/Entwurf4.jpg?v=1" alt="Entwurf 4">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 5 anzeigen" src="data/London-Projekt/Entwuerfe/Entwurf5.jpg?v=1" alt="Entwurf 5">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 6 anzeigen" src="data/London-Projekt/Entwuerfe/Entwurf6.jpeg?v=1" alt="Entwurf 6">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 7 anzeigen" src="data/London-Projekt/Entwuerfe/Entwurf7.png?v=1" alt="Entwurf 7">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 8 anzeigen" src="data/London-Projekt/Entwuerfe/Entwurf8.png?v=1" alt="Entwurf 8">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 9 anzeigen" src="data/London-Projekt/Entwuerfe/Entwurf9.png?v=1" alt="Entwurf 9">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 10 anzeigen" src="data/London-Projekt/Entwuerfe/Entwurf10.jpg?v=1" alt="Entwurf 10">
+                <span class="prozess-pfeil prozess-pfeil--links" aria-hidden="true"></span>
+                <span class="prozess-pfeil" aria-hidden="true"></span>
+                <button class="prozess-nach-oben" type="button" aria-label="Im Projekt nach oben springen"></button>
+                <div class="semantische-link">
+                    <span>Impro Bzez</span>
+                    <span class="semantische-pfeil" aria-hidden="true"></span>
+                </div>
+                <div class="semantische-link masterabschluss-link">
+                    <span class="semantische-pfeil semantische-pfeil--links" aria-hidden="true"></span>
+                    <span>Semantische Typografie</span>
+                </div>
+            </div>
+        </div>
+        <div class="overlay-scrollbar" role="scrollbar" aria-label="Projekt scrollen" aria-controls="overlay-inhalt" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <span class="overlay-scrollbar__thumb"></span>
+        </div>
+    </dialog>
+
+        
+    
+    <dialog class="projekt-overlay" id="schweben-overlay" aria-label="Schweben-Projekt">
+        <button class="projekt-overlay__schliessen" type="button" aria-label="Overlay schliessen">×</button>
+        <div class="overlay-grid" id="schweben-overlay-inhalt">
+            <div class="overlay-bild-zoom overlay-bild-zoom--start"><video src="data/Motion-Graphics-1/Startbild.mp4?v=1" autoplay muted loop playsinline></video><span alt="London-Projekt"><button class="overlay-pfeil-unten" type="button" aria-label="Zum nächsten Inhalt scrollen"></button></div>
+            <p class="projekt-text"><span>The</span><span>Floating</span></p>
+            <p class="projektlauftext">
+               I looked into the bowl in front of me, raised my hand and reached inside. My hand moved around the bowl once before I finally picked up a small, folded piece of paper. I slowly unfolded it and found a word printed on it: “FLOATING”. This word became the starting point for my animation experiments. I had two weeks to create and animate my work. During this time, I explored After Effects and Cavalry, experimenting with different ways of expressing the meaning of the word through movement and typography.
+            <time class="projekt-jahr" datetime="2025">2025</time></p>
+
+            <div class="motion-dreierreihe projektlauftext-nachfolge">
+                <div class="overlay-bild-zoom"><video src="data/Motion-Graphics-1/Cavalry-1.mp4?v=1" autoplay muted loop playsinline></video></div>
+                <div class="overlay-bild-zoom"><video src="data/Motion-Graphics-1/Cavalry-2.mp4?v=1" autoplay muted loop playsinline></video></div>
+                <div class="overlay-bild-zoom"><video src="data/Motion-Graphics-1/Cavalry-3.mp4?v=1" autoplay muted loop playsinline></video></div>
+            </div>
+            <div class="motion-dreierreihe">
+                <div class="overlay-bild-zoom"><video src="data/Motion-Graphics-1/Cavalry-4.mp4?v=1" autoplay muted loop playsinline></video></div>
+                <div class="overlay-bild-zoom"><video src="data/Motion-Graphics-1/Cavalry-5.mp4?v=1" autoplay muted loop playsinline></video></div>
+                <div class="overlay-bild-zoom"><video src="data/Motion-Graphics-1/Cavalry-6.mp4?v=1" autoplay muted loop playsinline></video></div>
+            </div>
+            <div class="motion-dreierreihe">
+                <div class="overlay-bild-zoom"><video src="data/Motion-Graphics-1/AfterEffects-7.mp4?v=1" autoplay muted loop playsinline></video></div>
+                <div class="overlay-bild-zoom"><video src="data/Motion-Graphics-1/AfterEffects-8.mp4?v=1" autoplay muted loop playsinline></video></div>
+                <div class="overlay-bild-zoom"><video src="data/Motion-Graphics-1/AfterEffects-9.mp4?v=1" autoplay muted loop playsinline></video></div>
+            </div>
+            <div class="motion-dreierreihe">
+                <div class="overlay-bild-zoom"><video src="data/Motion-Graphics-1/AfterEffects-10.mp4?v=1" autoplay muted loop playsinline></video></div>
+                <div class="overlay-bild-zoom"><video src="data/Motion-Graphics-1/AfterEffects-11.mp4?v=1" autoplay muted loop playsinline></video></div>
+                <div class="overlay-bild-zoom"><video src="data/Motion-Graphics-1/AfterEffects-12.mp4?v=1" autoplay muted loop playsinline></video></div>
+                <button class="prozess-nach-oben schweben-pfeil-nach-oben" type="button" aria-label="Im Projekt nach oben springen"></button>
+            </div>
+        </div>
+        <div class="overlay-scrollbar" role="scrollbar" aria-label="Projekt scrollen" aria-controls="schweben-overlay-inhalt" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <span class="overlay-scrollbar__thumb"></span>
+        </div>
+    </dialog>
+
+    <dialog class="projekt-overlay" id="zeitlose-overlay" aria-label="Zeitlose Klassiker">
+        <button class="projekt-overlay__schliessen" type="button" aria-label="Overlay schliessen">×</button>
+        <div class="overlay-grid" id="zeitlose-overlay-inhalt">
+            <div class="overlay-bild-zoom overlay-bild-zoom--start"><img src="data/Layout-1/Layout-1-15.jpg?v=1" alt="Zeitlose Klassiker"><button class="overlay-pfeil-unten" type="button" aria-label="Zum nächsten Inhalt scrollen"></button></div>
+            <p class="projekt-text"><span>Timeless</span><span>Classics</span></p>
+            <p class="projektlauftext">I held a stack of pictures in my hands and let my eyes wander from one piece of furniture to the next. I noticed how differently the three seating designs were shaped, even though they all dated back to the Bauhaus era. I kept looking at small details and discovering new shapes that I had not noticed before. This inspired me to create a catalogue, which I had six weeks to design. I presented the furniture through large images, varying font sizes and playful text arrangements. <time class="projekt-jahr" datetime="2024">2024</time></p>
+            <div class="overlay-bild-zoom projektlauftext-nachfolge"><img src="data/Layout-1/Layout-1-8.jpg?v=1" alt="Zeitlose Klassiker"></div>
+            <div class="overlay-bild-zoom nebeneinander"><img src="data/Layout-1/Layout-1-2.jpg?v=1" alt="Zeitlose Klassiker"></div>
+            <div class="overlay-bild-zoom nebeneinander"><img src="data/Layout-1/Layout-1-5.jpg?v=1" alt="Zeitlose Klassiker"></div>
+            <div class="overlay-bild-zoom"><img src="data/Layout-1/Layout-1-3.jpg?v=1" alt="Zeitlose Klassiker"></div>
+            <div class="overlay-bild-zoom nebeneinander"><img src="data/Layout-1/Layout-1-11.jpg?v=1" alt="Zeitlose Klassiker"></div>
+            <div class="overlay-bild-zoom nebeneinander"><img src="data/Layout-1/Layout-1-6.jpg?v=1" alt="Zeitlose Klassiker"></div>
+            <div class="overlay-bild-zoom"><img src="data/Layout-1/Layout-1-10.jpg?v=1" alt="Zeitlose Klassiker"></div>
+            <h2 class="prozess-titel">Process</h2>
+            <div class="prozess-flaechen" id="zeitlose-prozess-flaechen" aria-hidden="true">
+                <img class="prozess-flaeche prozess-flaeche--links" data-position="links" role="button" tabindex="0" aria-label="Entwurf 1 anzeigen" src="data/Layout-1/Entwuerfe/Entwurf1.jpeg?v=1" alt="Entwurf 1">
+                <img class="prozess-flaeche" data-position="mitte" role="button" tabindex="0" aria-label="Entwurf 2 anzeigen" src="data/Layout-1/Entwuerfe/Entwurf2.jpeg?v=1" alt="Entwurf 2">
+                <img class="prozess-flaeche prozess-flaeche--rechts" data-position="rechts" role="button" tabindex="0" aria-label="Entwurf 3 anzeigen" src="data/Layout-1/Entwuerfe/Entwurf3.jpeg?v=1" alt="Entwurf 3">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 4 anzeigen" src="data/Layout-1/Entwuerfe/Entwurf4.jpg?v=1" alt="Entwurf 4">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 5 anzeigen" src="data/Layout-1/Entwuerfe/Entwurf5.jpg?v=1" alt="Entwurf 5">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 6 anzeigen" src="data/Layout-1/Entwuerfe/Entwurf6.jpg?v=1" alt="Entwurf 6">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 7 anzeigen" src="data/Layout-1/Entwuerfe/Entwurf7.jpg?v=1" alt="Entwurf 7">
+                <span class="prozess-pfeil prozess-pfeil--links" aria-hidden="true"></span>
+                <span class="prozess-pfeil" aria-hidden="true"></span>
+                <button class="prozess-nach-oben" type="button" aria-label="Im Projekt nach oben springen"></button>
+                <div class="semantische-link">
+                    <span>Einzigartigkeit</span>
+                    <span class="semantische-pfeil" aria-hidden="true"></span>
+                </div>
+                <div class="semantische-link masterabschluss-link">
+                    <span class="semantische-pfeil semantische-pfeil--links" aria-hidden="true"></span>
+                    <span>Schweben</span>
+                </div>
+            </div>
+        </div>
+        <div class="overlay-scrollbar" role="scrollbar" aria-label="Projekt scrollen" aria-controls="zeitlose-overlay-inhalt" aria-orientation="vertical" aria-valuemin="0" aria-valuenow="0" aria-valuemax="100" tabindex="0">
+            <span class="overlay-scrollbar__thumb"></span>
+        </div>
+    </dialog>
+
+    <dialog class="projekt-overlay" id="einzigartigkeit-overlay" aria-label="Einzigartigkeit">
+        <button class="projekt-overlay__schliessen" type="button" aria-label="Overlay schliessen">×</button>
+        <div class="overlay-grid" id="einzigartigkeit-overlay-inhalt">
+            <div class="overlay-bild-zoom overlay-bild-zoom--start"><img src="data/Einzigartigkeit/Startbild.jpg?v=1" alt="Einzigartigkeit"><button class="overlay-pfeil-unten" type="button" aria-label="Zum nächsten Inhalt scrollen"></button></div>
+            <p class="projekt-text"><span>Unique</span><span>ness</span></p>
+            <p class="projektlauftext">I was looking at my hands when I suddenly noticed part of my fingerprint among the pencil marks. The fine lines and their unique pattern gave me an idea. For a project commissioned by Neo Goldbach, I created several design pieces, including a poster exploring the theme of uniqueness. I had five weeks to complete the poster. My concept was to create a fingerprint made up entirely of words. These words describe personal characteristics, interests, strengths and values. They illustrate what makes each person unique and how different personalities can be.<time class="projekt-jahr" datetime="2026">2026</time></p>
+            <div class="overlay-bild-zoom projektlauftext-nachfolge">
+            <div class="overlay-bild-zoom nebeneinander"><img src="data/Einzigartigkeit/Mockup-Blickwechsel.jpg?v=1" alt="Einzigartigkeit"></div>
+            <div class="overlay-bild-zoom nebeneinander"><video src="data/Einzigartigkeit/Blickwechsel-Animation.mp4?v=1" autoplay muted loop playsinline></video></div>
+            </div>
+            <div class="overlay-bild-zoom"><img src="data/Einzigartigkeit/Blickwechsel-Zeitung-8.jpg?v=1" alt="Einzigartigkeit"></div>
+            <div class="overlay-bild-zoom nebeneinander"><img src="data/Einzigartigkeit/Blickwechsel-Zeitung-1.jpg?v=1" alt="Einzigartigkeit"></div>
+            <div class="overlay-bild-zoom nebeneinander"><img src="data/Einzigartigkeit/Blickwechsel-Zeitung-4.jpg?v=1" alt="Einzigartigkeit"></div>
+            <div class="overlay-bild-zoom"><img src="data/Einzigartigkeit/Blickwechsel-Zeitung-3.jpg?v=1" alt="Einzigartigkeit"></div>
+            <h2 class="prozess-titel">Process</h2>
+            <div class="prozess-flaechen" id="einzigartigkeit-prozess-flaechen" aria-hidden="true">
+                <img class="prozess-flaeche prozess-flaeche--links" data-position="links" role="button" tabindex="0" aria-label="Entwurf 1 anzeigen" src="data/Einzigartigkeit/Entwuerfe/Entwurf1.jpg?v=1" alt="Entwurf 1">
+                <img class="prozess-flaeche" data-position="mitte" role="button" tabindex="0" aria-label="Entwurf 2 anzeigen" src="data/Einzigartigkeit/Entwuerfe/Entwurf2.jpg?v=1" alt="Entwurf 2">
+                <img class="prozess-flaeche prozess-flaeche--rechts" data-position="rechts" role="button" tabindex="0" aria-label="Entwurf 3 anzeigen" src="data/Einzigartigkeit/Entwuerfe/Entwurf3.jpg?v=1" alt="Entwurf 3">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 4 anzeigen" src="data/Einzigartigkeit/Entwuerfe/Entwurf4.jpg?v=1" alt="Entwurf 4">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 5 anzeigen" src="data/Einzigartigkeit/Entwuerfe/Entwurf5.jpg?v=1" alt="Entwurf 5">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 6 anzeigen" src="data/Einzigartigkeit/Entwuerfe/Entwurf6.jpg?v=1" alt="Entwurf 6">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 7 anzeigen" src="data/Einzigartigkeit/Entwuerfe/Entwurf7.png?v=1" alt="Entwurf 7">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 8 anzeigen" src="data/Einzigartigkeit/Entwuerfe/Entwurf8.jpeg?v=1" alt="Entwurf 8">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 9 anzeigen" src="data/Einzigartigkeit/Entwuerfe/Entwurf9.png?v=1" alt="Entwurf 9">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 10 anzeigen" src="data/Einzigartigkeit/Entwuerfe/Entwurf10.png?v=1" alt="Entwurf 10">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 11 anzeigen" src="data/Einzigartigkeit/Entwuerfe/Entwurf11.png?v=1" alt="Entwurf 11">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 12 anzeigen" src="data/Einzigartigkeit/Entwuerfe/Entwurf12.jpg?v=1" alt="Entwurf 12">
+                <span class="prozess-pfeil prozess-pfeil--links" aria-hidden="true"></span>
+                <span class="prozess-pfeil" aria-hidden="true"></span>
+                <button class="prozess-nach-oben" type="button" aria-label="Im Projekt nach oben springen"></button>
+                <div class="semantische-link">
+                    <span>Zeitlose Klassiker</span>
+                    <span class="semantische-pfeil" aria-hidden="true"></span>
+                </div>
+                <div class="semantische-link masterabschluss-link">
+                    <span class="semantische-pfeil semantische-pfeil--links" aria-hidden="true"></span>
+                    <span>London-Projekt</span>
+                </div>
+            </div>
+        </div>
+        <div class="overlay-scrollbar" role="scrollbar" aria-label="Projekt scrollen" aria-controls="einzigartigkeit-overlay-inhalt" aria-orientation="vertical" aria-valuemin="0" aria-valuenow="0" aria-valuemax="100" tabindex="0">
+            <span class="overlay-scrollbar__thumb"></span>
+        </div>
+    </dialog>
+
+    <dialog class="projekt-overlay" id="semantische-overlay" aria-label="Semantische Typografie">
+        <button class="projekt-overlay__schliessen" type="button" aria-label="Overlay schliessen">×</button>
+        <div class="overlay-grid" id="semantische-overlay-inhalt">
+            <div class="overlay-bild-zoom overlay-bild-zoom--start"><img src="data/Semantische-Typografie/Semantische-Typografie-5.jpg?v=1" alt="Semantische Typografie"><button class="overlay-pfeil-unten" type="button" aria-label="Zum nächsten Inhalt scrollen"></button></div>
+            <p class="projekt-text"><span>Semantic</span><span>Typography</span></p>
+            <p class="projektlauftext">My eyes moved across the words on the sheet in front of me: “BEND”, “MELT” and “CRAZY”. I read them over and over again and imagined what they might look like if they could come to life. Each word had its own meaning and a very different visual impact. My task was to make these meanings visible through the letterforms themselves within one week. I experimented with different shapes, distortions and arrangements until an interesting visual result finally emerged.<time class="projekt-jahr" datetime="2024">2024</time></p>
+            <div class="overlay-bild-zoom nebeneinander semantische-paar projektlauftext-nachfolge"><img src="data/Semantische-Typografie/Semantische-Typografie-1.jpg?v=1" alt="Semantische Typografie"></div>
+            <div class="overlay-bild-zoom nebeneinander semantische-paar"><img src="data/Semantische-Typografie/Semantische-Typografie-3.jpg?v=1" alt="Semantische Typografie"></div>
+            <div class="overlay-bild-zoom"><img src="data/Semantische-Typografie/Semantische-Typografie-4.jpg?v=1" alt="Semantische Typografie"></div>
+            <div class="overlay-bild-zoom nebeneinander"><img src="data/Semantische-Typografie/Semantische-Typografie-2.jpg?v=1" alt="Semantische Typografie"></div>
+            <div class="overlay-bild-zoom nebeneinander"><img src="data/Semantische-Typografie/Semantische-Typografie-7.jpg?v=1" alt="Semantische Typografie"></div>
+            <h2 class="prozess-titel">Process</h2>
+            <div class="prozess-flaechen" id="semantische-prozess-flaechen" aria-hidden="true">
+                <img class="prozess-flaeche prozess-flaeche--links" data-position="links" role="button" tabindex="0" aria-label="Entwurf 1 anzeigen" src="data/Semantische-Typografie/Entwuerfe/Entwurf1.jpeg?v=1" alt="Entwurf 1">
+                <img class="prozess-flaeche" data-position="mitte" role="button" tabindex="0" aria-label="Entwurf 2 anzeigen" src="data/Semantische-Typografie/Entwuerfe/Entwurf2.jpeg?v=1" alt="Entwurf 2">
+                <img class="prozess-flaeche prozess-flaeche--rechts" data-position="rechts" role="button" tabindex="0" aria-label="Entwurf 3 anzeigen" src="data/Semantische-Typografie/Entwuerfe/Entwurf3.jpeg?v=1" alt="Entwurf 3">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 4 anzeigen" src="data/Semantische-Typografie/Entwuerfe/Entwurf4.jpeg?v=1" alt="Entwurf 4">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 5 anzeigen" src="data/Semantische-Typografie/Entwuerfe/Entwurf5.jpeg?v=1" alt="Entwurf 5">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 6 anzeigen" src="data/Semantische-Typografie/Entwuerfe/Entwurf6.jpg?v=1" alt="Entwurf 6">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 7 anzeigen" src="data/Semantische-Typografie/Entwuerfe/Entwurf7.jpeg?v=1" alt="Entwurf 7">
+                <span class="prozess-pfeil prozess-pfeil--links" aria-hidden="true"></span>
+                <span class="prozess-pfeil" aria-hidden="true"></span>
+                <button class="prozess-nach-oben" type="button" aria-label="Im Projekt nach oben springen"></button>
+                <div class="semantische-link">
+                    <span>London-Projekt</span>
+                    <span class="semantische-pfeil" aria-hidden="true"></span>
+                </div>
+                <div class="semantische-link masterabschluss-link">
+                    <span class="semantische-pfeil semantische-pfeil--links" aria-hidden="true"></span>
+                    <span>Einzigartigkeit</span>
+                </div>
+            </div>
+        </div>
+        <div class="overlay-scrollbar" role="scrollbar" aria-label="Projekt scrollen" aria-controls="semantische-overlay-inhalt" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <span class="overlay-scrollbar__thumb"></span>
+        </div>
+    </dialog>
+
+    <dialog class="projekt-overlay" id="impro-overlay" aria-label="Impro Bzez">
+        <button class="projekt-overlay__schliessen" type="button" aria-label="Overlay schliessen">×</button>
+        <div class="overlay-grid" id="impro-overlay-inhalt">
+            <div class="overlay-bild-zoom overlay-bild-zoom--start"><video src="data/Impro-Bzez/Startbild-Gl5-Raum.mp4?v=1" autoplay muted loop playsinline></video><button class="overlay-pfeil-unten" type="button" aria-label="Zum nächsten Inhalt scrollen"></button></div>
+            <p class="projekt-text"><span>Impro</span><span>Bzez</span></p>
+            <p class="projektlauftext">I was sitting at my desk, looking at the letters I had designed myself for a song title in a previous project. I turned the sheet of paper around, traced the individual shapes with my eyes and kept noticing new details. I began to wonder what my typeface would look like if the letters were no longer just on paper but standing right in front of me. Over four weeks, I transformed my own typeface into three-dimensional letters.<time class="projekt-jahr" datetime="2025">2025</time></p>
+            <div class="overlay-bild-zoom projektlauftext-nachfolge"><img src="data/Impro-Bzez/Typo-1.jpg?v=1" alt="Impro Bzez"></div>
+            <div class="overlay-bild-zoom"><img src="data/Impro-Bzez/Typo-2.jpg?v=1" alt="Impro Bzez"></div>
+            <div class="overlay-bild-zoom"><img src="data/Impro-Bzez/Typo-3.jpg?v=1" alt="Impro Bzez"></div>
+            <h2 class="prozess-titel">Process</h2>
+            <div class="prozess-flaechen" id="impro-prozess-flaechen" aria-hidden="true">
+                <img class="prozess-flaeche prozess-flaeche--links" data-position="links" role="button" tabindex="0" aria-label="Entwurf 1 anzeigen" src="data/Impro-Bzez/Entwuerfe/Entwurf1.jpg?v=1" alt="Entwurf 1">
+                <img class="prozess-flaeche" data-position="mitte" role="button" tabindex="0" aria-label="Entwurf 2 anzeigen" src="data/Impro-Bzez/Entwuerfe/Entwurf2.jpg?v=1" alt="Entwurf 2">
+                <img class="prozess-flaeche prozess-flaeche--rechts" data-position="rechts" role="button" tabindex="0" aria-label="Entwurf 3 anzeigen" src="data/Impro-Bzez/Entwuerfe/Entwurf3.jpeg?v=1" alt="Entwurf 3">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 4 anzeigen" src="data/Impro-Bzez/Entwuerfe/Entwurf4.jpg?v=1" alt="Entwurf 4">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 5 anzeigen" src="data/Impro-Bzez/Entwuerfe/Entwurf5.jpg?v=1" alt="Entwurf 5">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 6 anzeigen" src="data/Impro-Bzez/Entwuerfe/Entwurf6.jpg?v=1" alt="Entwurf 6">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 7 anzeigen" src="data/Impro-Bzez/Entwuerfe/Entwurf7.jpg?v=1" alt="Entwurf 7">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 8 anzeigen" src="data/Impro-Bzez/Entwuerfe/Entwurf8.jpg?v=1" alt="Entwurf 8">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 9 anzeigen" src="data/Impro-Bzez/Entwuerfe/Entwurf9.jpg?v=1" alt="Entwurf 9">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 10 anzeigen" src="data/Impro-Bzez/Entwuerfe/Entwurf10.jpg?v=1" alt="Entwurf 10">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 11 anzeigen" src="data/Impro-Bzez/Entwuerfe/Entwurf11.jpeg?v=1" alt="Entwurf 11">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 12 anzeigen" src="data/Impro-Bzez/Entwuerfe/Entwurf12.jpg?v=1" alt="Entwurf 12">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 13 anzeigen" src="data/Impro-Bzez/Entwuerfe/Entwurf13.jpg?v=1" alt="Entwurf 13">
+                <span class="prozess-pfeil prozess-pfeil--links" aria-hidden="true"></span>
+                <span class="prozess-pfeil" aria-hidden="true"></span>
+                <button class="prozess-nach-oben" type="button" aria-label="Im Projekt nach oben springen"></button>
+                <div class="semantische-link">
+                    <span>Semantische Typografie</span>
+                    <span class="semantische-pfeil" aria-hidden="true"></span>
+                </div>
+                <div class="semantische-link masterabschluss-link">
+                    <span class="semantische-pfeil semantische-pfeil--links" aria-hidden="true"></span>
+                    <span>Einzigartigkeit</span>
+                </div>
+            </div>
+        </div>
+        <div class="overlay-scrollbar" role="scrollbar" aria-label="Projekt scrollen" aria-controls="impro-overlay-inhalt" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <span class="overlay-scrollbar__thumb"></span>
+        </div>
+    </dialog>
+
+    <dialog class="projekt-overlay" id="heat-overlay" aria-label="Heat – Sip of Flavour">
+        <button class="projekt-overlay__schliessen" type="button" aria-label="Overlay schliessen">×</button>
+        <div class="overlay-grid" id="heat-overlay-inhalt">
+            <div class="overlay-bild-zoom overlay-bild-zoom--start"><img src="data/Heat-Sip-of-Flavour/cup.jpg?v=1" alt="Heat – Sip of Flavour"><button class="overlay-pfeil-unten" type="button" aria-label="Zum nächsten Inhalt scrollen"></button></div>
+            <p class="projekt-text"><span>HEAT</span><span>– Sip of</span><span class="heat-flavour">Flavour</span></p>
+            <p class="projektlauftext">The winter cold slowly began to creep into my room. My hands became cold, and I started longing for something warm. I imagined a drink that would not only keep me warm but also offer a unique flavour. This idea led to the creation of the fictional product “HEAT – Sip of Flavour”. It is a powder that is mixed with cold water and heats up as it dissolves. I had two weeks to develop a corporate identity for this product. The logo combines the concepts of warmth and flavour.<span class="projekt-jahr"><time datetime="2025">2025</time>, Further development by Julia Näpflin and Lovis Steiger</span></p>
+            <div class="heat-sugar-poster-reihe">
+                <div class="overlay-bild-zoom heat-paar heat-sugar"><img src="data/Heat-Sip-of-Flavour/Sugar.jpg?v=1" alt="HEAT – Zucker-Packaging"></div>
+                <div class="overlay-bild-zoom heat-poster"><img src="data/Heat-Sip-of-Flavour/Poster.jpg?v=1" alt="HEAT – Poster"></div>
+            </div>
+            <div class="overlay-bild-zoom heat-truck"><img src="data/Heat-Sip-of-Flavour/Truck.jpg?v=1" alt="HEAT – Truck"></div>
+            <div class="overlay-bild-zoom heat-lightbox"><img src="data/Heat-Sip-of-Flavour/Lightbox.jpg?v=1" alt="HEAT – Lightbox"></div>
+            <div class="overlay-bild-zoom"><img src="data/Heat-Sip-of-Flavour/Farben.png?v=1" alt="HEAT – Farbvarianten"></div>
+            <h2 class="prozess-titel">Process</h2>
+            <div class="prozess-flaechen" id="heat-prozess-flaechen" aria-hidden="true">
+                <img class="prozess-flaeche prozess-flaeche--links" data-position="links" role="button" tabindex="0" aria-label="Entwurf 1 anzeigen" src="data/Heat-Sip-of-Flavour/Entwuerfe/Entwurf1.jpg?v=1" alt="Entwurf 1">
+                <img class="prozess-flaeche" data-position="mitte" role="button" tabindex="0" aria-label="Entwurf 2 anzeigen" src="data/Heat-Sip-of-Flavour/Entwuerfe/Entwurf2.jpg?v=1" alt="Entwurf 2">
+                <img class="prozess-flaeche prozess-flaeche--rechts" data-position="rechts" role="button" tabindex="0" aria-label="Entwurf 3 anzeigen" src="data/Heat-Sip-of-Flavour/Entwuerfe/Entwurf3.png?v=1" alt="Entwurf 3">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 4 anzeigen" src="data/Heat-Sip-of-Flavour/Entwuerfe/Entwurf4.png?v=1" alt="Entwurf 4">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 5 anzeigen" src="data/Heat-Sip-of-Flavour/Entwuerfe/Entwurf5.png?v=1" alt="Entwurf 5">
+                <span class="prozess-pfeil prozess-pfeil--links" aria-hidden="true"></span>
+                <span class="prozess-pfeil" aria-hidden="true"></span>
+                <button class="prozess-nach-oben" type="button" aria-label="Im Projekt nach oben springen"></button>
+                <div class="semantische-link">
+                    <span>Impro Bzez</span>
+                    <span class="semantische-pfeil" aria-hidden="true"></span>
+                </div>
+                <div class="semantische-link masterabschluss-link">
+                    <span class="semantische-pfeil semantische-pfeil--links" aria-hidden="true"></span>
+                    <span>Semantische Typografie</span>
+                </div>
+            </div>
+        </div>
+        <div class="overlay-scrollbar" role="scrollbar" aria-label="Projekt scrollen" aria-controls="heat-overlay-inhalt" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <span class="overlay-scrollbar__thumb"></span>
+        </div>
+    </dialog>
+
+    <dialog class="projekt-overlay" id="paris-overlay" aria-label="Hesch du das scho ghört?">
+        <button class="projekt-overlay__schliessen" type="button" aria-label="Overlay schliessen">×</button>
+        <div class="overlay-grid" id="paris-overlay-inhalt">
+            <div class="overlay-bild-zoom overlay-bild-zoom--start"><img src="data/Paris-Vorprojekt/Paris-Vorprojekt-14.jpg?v=1" alt="Hesch du das scho ghört?"><button class="overlay-pfeil-unten" type="button" aria-label="Zum nächsten Inhalt scrollen"></button></div>
+            <p class="projekt-text"><span>Did You</span><span> Ever Hear</span><span>About It?</span></p>
+            <p class="projektlauftext">I was sitting on a step, sketching in my sketchbook. All around me, the sounds of the city blended together: cars driving past, people talking to each other and, in between, the quieter sounds of nature. This moment became the inspiration for my brochure. I had about two weeks to collect materials and design it. I wanted to bring these sounds onto paper. Page by page, the sounds become louder and the layout more playful. This is intended to create the feeling of being right in the middle of everything while flipping through the brochure.<time class="projekt-jahr" datetime="2025">2025</time></p>
+            <div class="overlay-bild-zoom projektlauftext-nachfolge"><img src="data/Paris-Vorprojekt/Paris-Vorprojekt-8.jpg?v=1" alt="Hesch du das scho ghört?"></div>
+            <div class="overlay-bild-zoom nebeneinander"><img src="data/Paris-Vorprojekt/Paris-Vorprojekt-2.jpg?v=1" alt="Hesch du das scho ghört?"></div>
+            <div class="overlay-bild-zoom nebeneinander"><img src="data/Paris-Vorprojekt/Paris-Vorprojekt-3.jpg?v=1" alt="Hesch du das scho ghört?"></div>
+            <div class="overlay-bild-zoom"><img src="data/Paris-Vorprojekt/Paris-Vorprojekt-5.jpg?v=1" alt="Hesch du das scho ghört?"></div>
+            <div class="overlay-bild-zoom nebeneinander"><img src="data/Paris-Vorprojekt/Paris-Vorprojekt-6.jpg?v=1" alt="Hesch du das scho ghört?"></div>
+            <div class="overlay-bild-zoom nebeneinander"><img src="data/Paris-Vorprojekt/Paris-Vorprojekt-10.jpg?v=1" alt="Hesch du das scho ghört?"></div>
+            <h2 class="prozess-titel">Process</h2>
+            <div class="prozess-flaechen" id="paris-prozess-flaechen" aria-hidden="true">
+                <img class="prozess-flaeche prozess-flaeche--links" data-position="links" role="button" tabindex="0" aria-label="Entwurf 1 anzeigen" src="data/Paris-Vorprojekt/Entwuerfe/Entwurf1.jpeg?v=1" alt="Entwurf 1">
+                <img class="prozess-flaeche" data-position="mitte" role="button" tabindex="0" aria-label="Entwurf 2 anzeigen" src="data/Paris-Vorprojekt/Entwuerfe/Entwurf2.jpg?v=1" alt="Entwurf 2">
+                <img class="prozess-flaeche prozess-flaeche--rechts" data-position="rechts" role="button" tabindex="0" aria-label="Entwurf 3 anzeigen" src="data/Paris-Vorprojekt/Entwuerfe/Entwurf3.jpg?v=1" alt="Entwurf 3">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 4 anzeigen" src="data/Paris-Vorprojekt/Entwuerfe/Entwurf4.jpg?v=1" alt="Entwurf 4">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 5 anzeigen" src="data/Paris-Vorprojekt/Entwuerfe/Entwurf5.jpeg?v=1" alt="Entwurf 5">
+                <span class="prozess-pfeil prozess-pfeil--links" aria-hidden="true"></span>
+                <span class="prozess-pfeil" aria-hidden="true"></span>
+                <button class="prozess-nach-oben" type="button" aria-label="Im Projekt nach oben springen"></button>
+                <div class="semantische-link">
+                    <span>Impro Bzez</span>
+                    <span class="semantische-pfeil" aria-hidden="true"></span>
+                </div>
+                <div class="semantische-link masterabschluss-link">
+                    <span class="semantische-pfeil semantische-pfeil--links" aria-hidden="true"></span>
+                    <span>Semantische Typografie</span>
+                </div>
+            </div>
+        </div>
+        <div class="overlay-scrollbar" role="scrollbar" aria-label="Projekt scrollen" aria-controls="paris-overlay-inhalt" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <span class="overlay-scrollbar__thumb"></span>
+        </div>
+    </dialog>
+
+    <dialog class="projekt-overlay" id="masterabschluss-overlay" aria-label="Masterabschluss Konzerte">
+        <button class="projekt-overlay__schliessen" type="button" aria-label="Overlay schliessen">×</button>
+        <div class="overlay-grid" id="masterabschluss-overlay-inhalt">
+            <div class="overlay-bild-zoom overlay-bild-zoom--start"><img src="data/Masterabschlusskonzerte/Startbild.jpg?v=1" alt="Masterabschluss Konzerte"><button class="overlay-pfeil-unten" type="button" aria-label="Zum nächsten Inhalt scrollen"></button></div>
+            <p class="projekt-text masterabschluss-titel"><span>Master's</span><span>Graduation</span><span>Concerts</span></p>
+            <p class="projektlauftext">I got up and walked over to my record player, took out one of my favourite records and placed the needle on it. While the music played in the background, I watched the record spin around again and again. The fine grooves caught my attention, and I began to imagine all the different things I could create from them. Over four weeks, I developed a poster and an animation for the Master's Graduation Concerts at the Lucerne University of Music. For this project, I illustrated a spinning record whose grooves gradually form the words “MASTER'S GRADUATION CONCERTS”.<time class="projekt-jahr" datetime="2026">2026</time></p>
+            <div class="masterabschluss-media">
+                <div class="overlay-bild-zoom masterabschluss-mockup"><img src="data/Masterabschlusskonzerte/Mockup-Konzerte.jpg?v=1" alt="Masterabschluss Konzerte Mockup"></div>
+                <div class="overlay-bild-zoom masterabschluss-animation"><video src="data/Masterabschlusskonzerte/MAK26-Frei-Melina-Animation-Version2.mp4?v=1" autoplay muted loop playsinline></video></div>
+            </div>
+            <div class="overlay-bild-zoom"><img src="data/Masterabschlusskonzerte/Karte-Schallplatten.jpeg?v=1" alt="Masterabschlusskonzerte Karte"></div>
+            <h2 class="prozess-titel">Process</h2>
+            <div class="prozess-flaechen" id="masterabschluss-prozess-flaechen" aria-hidden="true">
+                <img class="prozess-flaeche prozess-flaeche--links" data-position="links" role="button" tabindex="0" aria-label="Entwurf 1 anzeigen" src="data/Masterabschlusskonzerte/Entwuerfe/Entwurf1-Galerie.jpg?v=1" alt="Entwurf 1">
+                <video class="prozess-flaeche" data-position="mitte" role="button" tabindex="0" aria-label="Entwurf 2 anzeigen" src="data/Masterabschlusskonzerte/Entwuerfe/Entwurf2-Galerie.mp4?v=1" autoplay muted loop playsinline></video>
+                <video class="prozess-flaeche prozess-flaeche--rechts" data-position="rechts" role="button" tabindex="0" aria-label="Entwurf 3 anzeigen" src="data/Masterabschlusskonzerte/Entwuerfe/Entwurf3-Galerie.mp4?v=1" autoplay muted loop playsinline></video>
+                <video class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 4 anzeigen" src="data/Masterabschlusskonzerte/Entwuerfe/Entwurf4-Galerie.mp4?v=1" autoplay muted loop playsinline></video>
+                <video class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 5 anzeigen" src="data/Masterabschlusskonzerte/Entwuerfe/Entwurf5.mp4?v=1" autoplay muted loop playsinline></video>
+                <video class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 6 anzeigen" src="data/Masterabschlusskonzerte/Entwuerfe/Entwurf6.mp4?v=1" autoplay muted loop playsinline></video>
+                <video class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 7 anzeigen" src="data/Masterabschlusskonzerte/Entwuerfe/Entwurf7.mp4?v=1" autoplay muted loop playsinline></video>
+                <video class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 8 anzeigen" src="data/Masterabschlusskonzerte/Entwuerfe/Entwurf8.mp4?v=1" autoplay muted loop playsinline></video>
+                <video class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 9 anzeigen" src="data/Masterabschlusskonzerte/Entwuerfe/Entwurf9.mp4?v=1" autoplay muted loop playsinline></video>
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 10 anzeigen" src="data/Masterabschlusskonzerte/Entwuerfe/Entwurf10-Galerie.jpg?v=1" alt="Entwurf 10">
+                <span class="prozess-pfeil prozess-pfeil--links" aria-hidden="true"></span>
+                <span class="prozess-pfeil" aria-hidden="true"></span>
+                <button class="prozess-nach-oben" type="button" aria-label="Im Projekt nach oben springen"></button>
+                <div class="semantische-link">
+                    <span>Impro Bzez</span>
+                    <span class="semantische-pfeil" aria-hidden="true"></span>
+                </div>
+                <div class="semantische-link masterabschluss-link">
+                    <span class="semantische-pfeil semantische-pfeil--links" aria-hidden="true"></span>
+                    <span>Semantische Typografie</span>
+                </div>
+            </div>
+        </div>
+        <div class="overlay-scrollbar" role="scrollbar" aria-label="Projekt scrollen" aria-controls="masterabschluss-overlay-inhalt" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <span class="overlay-scrollbar__thumb"></span>
+        </div>
+    </dialog>
+
+    <dialog class="projekt-overlay" id="stunden-overlay" aria-label="24 Stunden">
+        <button class="projekt-overlay__schliessen" type="button" aria-label="Overlay schliessen">×</button>
+        <div class="overlay-grid" id="stunden-overlay-inhalt">
+            <div class="overlay-bild-zoom overlay-bild-zoom--start"><img src="data/Layout-2/Layout-2-16.jpg?v=1" alt="24 Stunden"><button class="overlay-pfeil-unten" type="button" aria-label="Zum nächsten Inhalt scrollen"></button></div>
+            <p class="projekt-text"><span>24</span><span>Hours</span></p>
+            <p class="projektlauftext">I looked at the clock and wondered what might be happening somewhere in the world at that exact moment. Perhaps someone was having lunch, rushing home or experiencing something completely unexpected. This thought stayed with me throughout the project. Inspired by Christian Marclay's artwork “The Clock”, everyone in the class was assigned a specific time and asked to write their own story about it. The scenes were then photographed and collected. Over five weeks, I used this material to design a script that moves chronologically from one story to the next, combining text, images and typography. <time class="projekt-jahr" datetime="2025">2025</time></p>
+            <div class="overlay-bild-zoom projektlauftext-nachfolge"><img src="data/Layout-2/Layout-2-10.jpg?v=1" alt="24 Stunden"></div>
+            <div class="overlay-bild-zoom nebeneinander"><img src="data/Layout-2/Layout-2-11.jpg?v=1" alt="24 Stunden"></div>
+            <div class="overlay-bild-zoom nebeneinander"><img src="data/Layout-2/Layout-2-6.jpg?v=1" alt="24 Stunden"></div>
+            <div class="overlay-bild-zoom nebeneinander"><img src="data/Layout-2/Layout-2-7.jpg?v=1" alt="24 Stunden"></div>
+            <div class="overlay-bild-zoom nebeneinander"><img src="data/Layout-2/Layout-2-2.jpg?v=1" alt="24 Stunden"></div>
+            <div class="overlay-bild-zoom"><img src="data/Layout-2/Layout-2-12.jpg?v=1" alt="24 Stunden"></div>
+            <h2 class="prozess-titel">Process</h2>
+            <div class="prozess-flaechen" id="stunden-prozess-flaechen" aria-hidden="true">
+                <img class="prozess-flaeche prozess-flaeche--links" data-position="links" role="button" tabindex="0" aria-label="Entwurf 1 anzeigen" src="data/Layout-2/Entwuerfe/Entwurf1.jpeg?v=1" alt="Entwurf 1">
+                <img class="prozess-flaeche" data-position="mitte" role="button" tabindex="0" aria-label="Entwurf 2 anzeigen" src="data/Layout-2/Entwuerfe/Entwurf2.jpg?v=1" alt="Entwurf 2">
+                <img class="prozess-flaeche prozess-flaeche--rechts" data-position="rechts" role="button" tabindex="0" aria-label="Entwurf 3 anzeigen" src="data/Layout-2/Entwuerfe/Entwurf3.jpg?v=1" alt="Entwurf 3">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 4 anzeigen" src="data/Layout-2/Entwuerfe/Entwurf4.jpg?v=1" alt="Entwurf 4">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 5 anzeigen" src="data/Layout-2/Entwuerfe/Entwurf5.jpg?v=1" alt="Entwurf 5">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 6 anzeigen" src="data/Layout-2/Entwuerfe/Entwurf6.jpg?v=1" alt="Entwurf 6">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 7 anzeigen" src="data/Layout-2/Entwuerfe/Entwurf7.jpg?v=1" alt="Entwurf 7">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 8 anzeigen" src="data/Layout-2/Entwuerfe/Entwurf8.jpg?v=1" alt="Entwurf 8">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 9 anzeigen" src="data/Layout-2/Entwuerfe/Entwurf9.jpg?v=1" alt="Entwurf 9">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 10 anzeigen" src="data/Layout-2/Entwuerfe/Entwurf10.jpg?v=1" alt="Entwurf 10">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 11 anzeigen" src="data/Layout-2/Entwuerfe/Entwurf11.jpg?v=1" alt="Entwurf 11">
+                <img class="prozess-flaeche" data-position="ausgang-rechts" role="button" tabindex="0" aria-label="Entwurf 12 anzeigen" src="data/Layout-2/Entwuerfe/Entwurf12.jpg?v=1" alt="Entwurf 12">
+                <span class="prozess-pfeil prozess-pfeil--links" aria-hidden="true"></span>
+                <span class="prozess-pfeil" aria-hidden="true"></span>
+                <button class="prozess-nach-oben" type="button" aria-label="Im Projekt nach oben springen"></button>
+                <div class="semantische-link">
+                    <span>Masterabschluss Konzerte</span>
+                    <span class="semantische-pfeil" aria-hidden="true"></span>
+                </div>
+                <div class="semantische-link masterabschluss-link">
+                    <span class="semantische-pfeil semantische-pfeil--links" aria-hidden="true"></span>
+                    <span>Paris Vorprojekt</span>
+                </div>
+            </div>
+        </div>
+        <div class="overlay-scrollbar" role="scrollbar" aria-label="Projekt scrollen" aria-controls="stunden-overlay-inhalt" aria-orientation="vertical" aria-valuemin="0" aria-valuenow="0" aria-valuemax="100" tabindex="0">
+            <span class="overlay-scrollbar__thumb"></span>
+        </div>
+    </dialog>
+</body>
+
+<script src="./script-englisch.js?v=1"></script>
+
+</html>
