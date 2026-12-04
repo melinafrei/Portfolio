@@ -49,12 +49,7 @@ body::-webkit-scrollbar {
   left: calc(5 * var(--spaltenbreite) + 6 * var(--raster-abstand));
   transform: translateY(-50%);
   margin: 0;
-  color: #650018;
-  font-family: "Montserrat", Arial, sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0.01em;
+  color: #902033;
 }
 
 .startseite-name {
@@ -91,13 +86,14 @@ body::-webkit-scrollbar {
   margin: 0;
   padding: 0;
   color: #fff;
-  font-family: "Montserrat", Arial, sans-serif;
-  font-size: 20px;
-  font-weight: 400;
-  line-height: 1;
   border: 0;
   background: transparent;
   cursor: pointer;
+}
+
+.startseite-titel,
+.startseite-ueber {
+  letter-spacing: 0.01em;
 }
 
 .startseite-titel,
@@ -112,7 +108,7 @@ body::-webkit-scrollbar {
 
 .startseite-titel:hover,
 .startseite-ueber:hover {
-  color: #650018;
+  color: #902033;
 }
 
 @media (max-width: 700px) {
@@ -147,7 +143,7 @@ body::-webkit-scrollbar {
 .startseite-sprache a[aria-current="page"],
 .startseite-sprache a:hover,
 .startseite-sprache a:focus-visible {
-  color: #650018;
+  color: #902033;
 }
 
 .mail {
@@ -172,7 +168,7 @@ body::-webkit-scrollbar {
 
 .mail a:hover,
 .mail a:focus-visible {
-  color: #650018;
+  color: #902033;
 }
 
 .projektlauftext {
@@ -242,7 +238,7 @@ body::-webkit-scrollbar {
 button.raster__pfeil {
   padding: 0;
   border: 0;
-  background: rgb(101 0 24 / 72%);
+  background: rgb(144 32 51 / 72%);
   font-family: inherit;
   cursor: pointer;
 }
@@ -285,7 +281,7 @@ button.raster__pfeil {
 button.raster__pfeil:hover,
 button.raster__pfeil:focus-visible {
   background: rgb(255 255 255 / 85%);
-  color: #650018;
+  color: #902033;
 }
 
 .raster__spalte:first-child .raster__pfeil {
@@ -340,15 +336,15 @@ button.raster__pfeil:focus-visible {
 
 .projekt-overlay {
   position: fixed;
-  inset: 0;
-  margin: auto;
+  inset: var(--kopfhoehe) 0 0;
+  margin: 0 auto;
   width: min(90vw, 1100px);
   height: min(88vh, 800px);
   max-width: none;
-  max-height: none;
+  max-height: calc(100dvh - var(--kopfhoehe));
   padding: 24px;
   border: 0;
-  background: #111;
+  background: #000;
   color: white;
   overflow-x: hidden;
   overflow-y: auto;
@@ -364,10 +360,10 @@ button.raster__pfeil:focus-visible {
 .overlay-scrollbar {
   position: fixed;
   z-index: 10;
-  top: 0;
+  top: var(--kopfhoehe);
   right: 0;
   width: 16px;
-  height: calc(100vh + 10px);
+  bottom: 0;
   touch-action: none;
   cursor: pointer;
 }
@@ -379,12 +375,12 @@ button.raster__pfeil:focus-visible {
   width: 6px;
   min-height: 32px;
   border-radius: 999px;
-  background: rgb(101 0 24 / 82%);
+  background: rgb(144 32 51 / 82%);
 }
 
 .overlay-scrollbar:hover .overlay-scrollbar__thumb,
 .overlay-scrollbar:focus-visible .overlay-scrollbar__thumb {
-  background: rgb(101 0 24 / 100%);
+  background: rgb(144 32 51 / 100%);
 }
 
 .start-scrollbar {
@@ -405,12 +401,12 @@ button.raster__pfeil:focus-visible {
   width: 100%;
   height: 6px;
   border-radius: 999px;
-  background: rgb(101 0 24 / 82%);
+  background: rgb(144 32 51 / 82%);
 }
 
 .start-scrollbar:hover .start-scrollbar__thumb,
 .start-scrollbar:focus-visible .start-scrollbar__thumb {
-  background: rgb(101 0 24 / 100%);
+  background: rgb(144 32 51 / 100%);
 }
 
 .projekt-overlay[open] {
@@ -418,6 +414,7 @@ button.raster__pfeil:focus-visible {
 }
 
 .projekt-overlay::backdrop {
+  top: var(--kopfhoehe);
   background: rgb(32 3 3 / 96%);
   animation: none !important;
   transition: none !important;
@@ -477,7 +474,7 @@ button.raster__pfeil:focus-visible {
   transform: translateX(-50%);
   border: 0;
   border-radius: 50%;
-  background: rgb(101 0 24 / 72%);
+  background: rgb(144 32 51 / 72%);
   color: white;
   --pfeil-farbe: #fff;
   cursor: pointer;
@@ -506,8 +503,8 @@ button.raster__pfeil:focus-visible {
 .overlay-pfeil-unten:hover,
 .overlay-pfeil-unten:focus-visible {
   background: rgb(255 255 255 / 85%);
-  color: #650018;
-  --pfeil-farbe: #650018;
+  color: #902033;
+  --pfeil-farbe: #902033;
 }
 
 .overlay-grid .overlay-bild-zoom img {
@@ -667,7 +664,7 @@ button.raster__pfeil:focus-visible {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: rgb(101 0 24 / 72%);
+  background: rgb(144 32 51 / 72%);
   --arrow-color: #fff;
   pointer-events: none;
 }
@@ -697,7 +694,7 @@ button.raster__pfeil:focus-visible {
 .prozess-flaechen:has(.prozess-flaeche[data-position="links"]:hover) .prozess-pfeil--links,
 .prozess-flaechen:has(.prozess-flaeche[data-position="rechts"]:hover) .prozess-pfeil:not(.prozess-pfeil--links) {
   background: rgb(255 255 255 / 85%);
-  --arrow-color: #650018;
+  --arrow-color: #902033;
 }
 
 .prozess-nach-oben {
@@ -711,7 +708,7 @@ button.raster__pfeil:focus-visible {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: rgb(101 0 24 / 72%);
+  background: rgb(144 32 51 / 72%);
   --pfeil-farbe: #fff;
   cursor: pointer;
   transform: translateX(-50%);
@@ -719,7 +716,7 @@ button.raster__pfeil:focus-visible {
 .prozess-nach-oben:hover,
 .prozess-nach-oben:focus-visible {
   background: rgb(255 255 255 / 85%);
-  --pfeil-farbe: #650018;
+  --pfeil-farbe: #902033;
 }
 .prozess-nach-oben::before {
   position: absolute;
@@ -761,7 +758,7 @@ button.raster__pfeil:focus-visible {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: rgb(101 0 24 / 72%);
+  background: rgb(144 32 51 / 72%);
   --pfeil-farbe: #fff;
 }
 .semantische-pfeil--links { transform: scaleX(-1); }
@@ -785,7 +782,7 @@ button.raster__pfeil:focus-visible {
 }
 .semantische-link:hover .semantische-pfeil {
   background: rgb(255 255 255 / 85%);
-  --pfeil-farbe: #650018;
+  --pfeil-farbe: #902033;
 }
 
 .overlay-grid .prozess-titel {
@@ -1141,19 +1138,19 @@ button.raster__pfeil:focus-visible {
 .ueber-overlay {
   position: fixed;
   z-index: 100;
-  inset: 0;
+  inset: var(--kopfhoehe) 0 0;
   display: grid;
-  place-items: center;
+  place-items: start center;
   background: rgb(32 3 3 / 96%);
 }
 .ueber-overlay[hidden] { display: none; }
 .ueber-overlay__fenster {
   position: relative;
   width: min(90vw, 1100px);
-  height: min(94vh, 900px);
+  height: min(94vh, 900px, calc(100dvh - var(--kopfhoehe)));
   min-height: 0;
   padding: 24px 24px 4px;
-  background: #111;
+  background: #000;
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: none;
@@ -1341,11 +1338,25 @@ button.raster__pfeil:focus-visible {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: rgb(101 0 24 / 72%);
+  background: rgb(144 32 51 / 72%);
   color: white;
-  font-size: 40px;
-  line-height: 1;
   cursor: pointer;
+}
+
+.projekt-overlay__schliessen::before,
+.projekt-overlay__schliessen::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 23px;
+  border-top: 5px solid currentColor;
+}
+
+.projekt-overlay__schliessen::before {
+  transform: rotate(45deg);
+}
+
+.projekt-overlay__schliessen::after {
+  transform: rotate(-45deg);
 }
 
 #ueber-mich-titel {

@@ -1243,7 +1243,41 @@ const ueberMichOverlay = document.querySelector("#ueber-mich-overlay");
 const ueberMichSchliessen = document.querySelector("#ueber-mich-schliessen");
 const ueberMichTitel = document.querySelector("#ueber-mich-titel");
 
+const startseiteKopf = document.querySelector(".startseite-kopf");
+const startseiteKopfPosition = startseiteKopf.nextElementSibling;
+const projekteButton = document.querySelector("#startseite-projekte > button");
+
+function aktualisiereKopfposition() {
+  const overlay = document.querySelector(".projekt-overlay[open]");
+  if (overlay && startseiteKopf.parentElement !== overlay) {
+    overlay.prepend(startseiteKopf);
+    if (typeof startseiteKopf.showPopover === "function") {
+      startseiteKopf.setAttribute("popover", "manual");
+      startseiteKopf.showPopover();
+    }
+  } else if (!overlay && startseiteKopf.parentElement !== startseiteKopfPosition.parentElement) {
+    startseiteKopf.removeAttribute("popover");
+    startseiteKopfPosition.before(startseiteKopf);
+  }
+}
+
+// Bei einem modalen Dialog sind nur dessen Inhalte bedienbar.
+const kopfBeobachter = new MutationObserver(aktualisiereKopfposition);
+document.querySelectorAll(".projekt-overlay").forEach((overlay) => {
+  kopfBeobachter.observe(overlay, { attributes: true, attributeFilter: ["open"] });
+});
+
+projekteButton.addEventListener("click", () => {
+  document.querySelector(".projekt-overlay[open]")?.close();
+  if (!ueberMichOverlay.hidden) ueberMichSchliessen.click();
+  aktualisiereKopfposition();
+  document.body.scrollLeft = 0;
+  projekteButton.focus({ preventScroll: true });
+});
+
 ueberMichButton?.addEventListener("click", () => {
+  document.querySelector(".projekt-overlay[open]")?.close();
+  aktualisiereKopfposition();
   ueberMichOverlay.hidden = false;
   ueberMichTitel?.classList.remove("sichtbar");
   ueberMichFenster?.scrollTo({ top: 0, behavior: "auto" });
