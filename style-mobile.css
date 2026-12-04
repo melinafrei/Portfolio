@@ -1,3 +1,8 @@
+html,
+body {
+  overscroll-behavior-x: none;
+}
+
 body {
   --kopfhoehe: 64px;
 }
@@ -8,6 +13,10 @@ body {
   z-index: 2;
   min-height: var(--kopfhoehe);
   background: #000;
+}
+
+body:has(#ueber-mich-overlay[hidden]) > .startseite-kopf {
+  touch-action: pan-y pinch-zoom;
 }
 
 .startseite-kopf[popover] {

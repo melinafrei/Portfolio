@@ -22,7 +22,15 @@ function aktualisiereStartScrollbar() {
     ? Math.max(32, trackBreite * document.body.clientWidth / document.body.scrollWidth)
     : trackBreite;
   const maxThumbWeg = Math.max(0, trackBreite - thumbBreite);
-  const fortschritt = maxScroll > 0 ? document.body.scrollLeft / maxScroll : 0;
+  const scrollstand = document.body.scrollLeft;
+  const begrenzterScrollstand = Math.max(0, Math.min(maxScroll, scrollstand));
+
+  // Safari kann beim elastischen Scrollen Werte ausserhalb des Scrollbereichs melden.
+  if (Math.abs(scrollstand - begrenzterScrollstand) > 1) {
+    document.body.scrollLeft = begrenzterScrollstand;
+  }
+
+  const fortschritt = maxScroll > 0 ? begrenzterScrollstand / maxScroll : 0;
 
   startScrollbarThumb.style.width = `${thumbBreite}px`;
   startScrollbarThumb.style.transform = `translateX(${fortschritt * maxThumbWeg}px)`;
@@ -1247,6 +1255,44 @@ const startseiteKopf = document.querySelector(".startseite-kopf");
 const startseiteKopfPosition = startseiteKopf.nextElementSibling;
 const projekteButton = document.querySelector("#startseite-projekte > button");
 
+function kopfScrollenMoeglich() {
+  return startseiteKopf.parentElement === document.body && ueberMichOverlay.hidden;
+}
+
+startseiteKopf.addEventListener("wheel", (event) => {
+  if (!kopfScrollenMoeglich() || event.ctrlKey || !event.cancelable) return;
+
+  const delta = event.deltaX || event.deltaY;
+  const einheit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? document.body.clientWidth : 1;
+  event.preventDefault();
+  document.body.scrollLeft += delta * einheit;
+}, { passive: false });
+
+let kopfWischstart = null;
+
+startseiteKopf.addEventListener("touchstart", (event) => {
+  kopfWischstart = null;
+  if (!kopfScrollenMoeglich() || event.touches.length !== 1) return;
+
+  const touch = event.touches[0];
+  kopfWischstart = { x: touch.clientX, y: touch.clientY, scrollLeft: document.body.scrollLeft, aktiv: false };
+}, { passive: true });
+
+startseiteKopf.addEventListener("touchmove", (event) => {
+  if (!kopfWischstart || !kopfScrollenMoeglich() || event.touches.length !== 1 || !event.cancelable) return;
+
+  const touch = event.touches[0];
+  const deltaX = kopfWischstart.x - touch.clientX;
+  if (!kopfWischstart.aktiv) {
+    const deltaY = kopfWischstart.y - touch.clientY;
+    if (Math.abs(deltaX) < 8 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+    kopfWischstart.aktiv = true;
+  }
+
+  event.preventDefault();
+  document.body.scrollLeft = kopfWischstart.scrollLeft + deltaX;
+}, { passive: false });
+
 function aktualisiereKopfposition() {
   const overlay = document.querySelector(".projekt-overlay[open]");
   if (overlay && startseiteKopf.parentElement !== overlay) {
@@ -1271,7 +1317,6 @@ projekteButton.addEventListener("click", () => {
   document.querySelector(".projekt-overlay[open]")?.close();
   if (!ueberMichOverlay.hidden) ueberMichSchliessen.click();
   aktualisiereKopfposition();
-  document.body.scrollLeft = 0;
   projekteButton.focus({ preventScroll: true });
 });
 
