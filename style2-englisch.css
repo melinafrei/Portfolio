@@ -18,12 +18,19 @@ body {
   --raster-abstand: 16px;
   background-color: black;
   height: 100vh;
+  overflow: hidden;
+}
+
+.startseiten-scrollbereich {
+  width: 100%;
+  height: 100%;
   overflow-x: auto;
   overflow-y: hidden;
+  overscroll-behavior-x: none;
   scrollbar-width: none;
 }
 
-body::-webkit-scrollbar {
+.startseiten-scrollbereich::-webkit-scrollbar {
   display: none;
 }
 
@@ -190,14 +197,15 @@ body::-webkit-scrollbar {
 
 .raster__spalte {
   position: relative;
-  flex: 0 0 var(--spaltenbreite);
+  flex: none;
+  width: var(--spaltenbreite);
   height: calc(100vh - 128px);
   min-width: 0;
-  transition: flex-basis 500ms ease;
+  transition: width 500ms ease;
 }
 
 .raster__spalte:has(img:hover, video:hover) {
-  flex: 0 0 var(--spaltenbreite-geoeffnet);
+  width: var(--spaltenbreite-geoeffnet);
 }
 
 .raster__spalte img,

@@ -1,3 +1,4 @@
+const startseitenScrollbereich = document.querySelector("#startseiten-scrollbereich");
 const pfeilNachRechts = document.querySelector(".raster__pfeil--rechts");
 const pfeilNachLinks = document.querySelector(".raster__pfeil--links");
 const ersteSpalte = document.querySelector(".raster__spalte");
@@ -16,19 +17,14 @@ const prozessTitel = projektOverlay.querySelector(".prozess-titel");
 let letzterScrollstand = 0;
 
 function aktualisiereStartScrollbar() {
-  const maxScroll = document.body.scrollWidth - document.body.clientWidth;
+  const maxScroll = startseitenScrollbereich.scrollWidth - startseitenScrollbereich.clientWidth;
   const trackBreite = startScrollbar.clientWidth;
   const thumbBreite = maxScroll > 0
-    ? Math.max(32, trackBreite * document.body.clientWidth / document.body.scrollWidth)
+    ? Math.max(32, trackBreite * startseitenScrollbereich.clientWidth / startseitenScrollbereich.scrollWidth)
     : trackBreite;
   const maxThumbWeg = Math.max(0, trackBreite - thumbBreite);
-  const scrollstand = document.body.scrollLeft;
+  const scrollstand = startseitenScrollbereich.scrollLeft;
   const begrenzterScrollstand = Math.max(0, Math.min(maxScroll, scrollstand));
-
-  // Safari kann beim elastischen Scrollen Werte ausserhalb des Scrollbereichs melden.
-  if (Math.abs(scrollstand - begrenzterScrollstand) > 1) {
-    document.body.scrollLeft = begrenzterScrollstand;
-  }
 
   const fortschritt = maxScroll > 0 ? begrenzterScrollstand / maxScroll : 0;
 
@@ -45,10 +41,10 @@ function setzeStartScrollstand(clientX, grabOffset = 0) {
   const trackRect = startScrollbar.getBoundingClientRect();
   const thumbBreite = startScrollbarThumb.offsetWidth;
   const maxThumbWeg = Math.max(0, trackRect.width - thumbBreite);
-  const maxScroll = document.body.scrollWidth - document.body.clientWidth;
+  const maxScroll = startseitenScrollbereich.scrollWidth - startseitenScrollbereich.clientWidth;
   const thumbPosition = Math.max(0, Math.min(maxThumbWeg, clientX - trackRect.left - grabOffset));
 
-  document.body.scrollLeft = maxThumbWeg > 0 ? thumbPosition / maxThumbWeg * maxScroll : 0;
+  startseitenScrollbereich.scrollLeft = maxThumbWeg > 0 ? thumbPosition / maxThumbWeg * maxScroll : 0;
 }
 
 startScrollbar.addEventListener("pointerdown", (event) => {
@@ -77,23 +73,24 @@ startScrollbar.addEventListener("pointercancel", beendeStartScrollbarZiehen);
 
 startScrollbar.addEventListener("keydown", (event) => {
   if (event.key === "ArrowRight" || event.key === "PageDown") {
-    document.body.scrollLeft += event.key === "PageDown" ? document.body.clientWidth * 0.9 : 40;
+    startseitenScrollbereich.scrollLeft += event.key === "PageDown" ? startseitenScrollbereich.clientWidth * 0.9 : 40;
   } else if (event.key === "ArrowLeft" || event.key === "PageUp") {
-    document.body.scrollLeft -= event.key === "PageUp" ? document.body.clientWidth * 0.9 : 40;
+    startseitenScrollbereich.scrollLeft -= event.key === "PageUp" ? startseitenScrollbereich.clientWidth * 0.9 : 40;
   } else if (event.key === "Home") {
-    document.body.scrollLeft = 0;
+    startseitenScrollbereich.scrollLeft = 0;
   } else if (event.key === "End") {
-    document.body.scrollLeft = document.body.scrollWidth;
+    startseitenScrollbereich.scrollLeft = startseitenScrollbereich.scrollWidth;
   } else {
     return;
   }
   event.preventDefault();
 });
 
-document.body.addEventListener("scroll", aktualisiereStartScrollbar);
+startseitenScrollbereich.addEventListener("scroll", aktualisiereStartScrollbar);
 window.addEventListener("resize", aktualisiereStartScrollbar);
 window.addEventListener("load", aktualisiereStartScrollbar);
-requestAnimationFrame(aktualisiereStartScrollbar);
+const rasterGroessenbeobachter = new ResizeObserver(aktualisiereStartScrollbar);
+rasterGroessenbeobachter.observe(startseitenScrollbereich.querySelector(".raster"));
 
 function aktualisiereOverlayScrollbar() {
   const maxScroll = projektOverlay.scrollHeight - projektOverlay.clientHeight;
@@ -1263,9 +1260,9 @@ startseiteKopf.addEventListener("wheel", (event) => {
   if (!kopfScrollenMoeglich() || event.ctrlKey || !event.cancelable) return;
 
   const delta = event.deltaX || event.deltaY;
-  const einheit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? document.body.clientWidth : 1;
+  const einheit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? startseitenScrollbereich.clientWidth : 1;
   event.preventDefault();
-  document.body.scrollLeft += delta * einheit;
+  startseitenScrollbereich.scrollLeft += delta * einheit;
 }, { passive: false });
 
 let kopfWischstart = null;
@@ -1275,7 +1272,7 @@ startseiteKopf.addEventListener("touchstart", (event) => {
   if (!kopfScrollenMoeglich() || event.touches.length !== 1) return;
 
   const touch = event.touches[0];
-  kopfWischstart = { x: touch.clientX, y: touch.clientY, scrollLeft: document.body.scrollLeft, aktiv: false };
+  kopfWischstart = { x: touch.clientX, y: touch.clientY, scrollLeft: startseitenScrollbereich.scrollLeft, aktiv: false };
 }, { passive: true });
 
 startseiteKopf.addEventListener("touchmove", (event) => {
@@ -1290,7 +1287,7 @@ startseiteKopf.addEventListener("touchmove", (event) => {
   }
 
   event.preventDefault();
-  document.body.scrollLeft = kopfWischstart.scrollLeft + deltaX;
+  startseitenScrollbereich.scrollLeft = kopfWischstart.scrollLeft + deltaX;
 }, { passive: false });
 
 function aktualisiereKopfposition() {
